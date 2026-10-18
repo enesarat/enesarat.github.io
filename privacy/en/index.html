@@ -64,6 +64,9 @@
   <h3>e) Feedback</h3>
   <p>If you choose to submit feedback through the app, the text, the name you optionally enter, the platform and the app version are sent securely to our servers.</p>
 
+  <h3 id="ad-measurement-ios">f) Ad Measurement (iOS only)</h3>
+  <p>If you downloaded the app from an Apple Ads ad, only an anonymous daily counter increment is sent to our server (see Section 6). Your identity, device identifiers and health data are not part of this counter.</p>
+
   <h2>5. Data Storage and Security</h2>
   <p>The security of your local data and of the limited technical data sent to our servers is strictly important to us. All communication with the server uses an encrypted connection (HTTPS). We only use trusted services necessary to operate the app.</p>
 
@@ -77,11 +80,20 @@
   </ul>
   <p>How Google uses data: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a>.</p>
 
+  <h3 id="ad-measurement">Measuring ad effectiveness</h3>
+  <p>We measure which ads bring users who install the app and create their first reminder plan. Your health data, such as medication names, doses, plan details, measurements or appointments, is <strong>never</strong> included in this measurement and stays on your device.</p>
+  <ul>
+    <li><strong>Android:</strong> We use Google Firebase Analytics. Automatic usage events such as app opens and engagement time, and the fact that a first plan was created, are sent to Google together with device information such as your advertising ID, an app instance ID, device model, operating system and language, and a coarse location derived from your IP address. Screen names and anything you enter in the app are not sent. This data may be linked to Google Ads to evaluate ad campaigns.</li>
+    <li><strong>iOS:</strong> Firebase Analytics is not used. If you downloaded the app from an Apple Ads ad, the ad's campaign, ad group and keyword numbers are obtained from Apple's AdServices and stored only on your device; this does not require tracking permission. Our server receives only an anonymous daily total, such as "one more install / first plan from this campaign today"; no identity, device identifier or health data is sent.</li>
+  </ul>
+
   <h2>7. Third Parties</h2>
   <p>We do not sell your data to anyone. We only use the following service providers to operate the Service:</p>
   <ul>
     <li><strong>Supabase:</strong> server infrastructure (the data in Section 4).</li>
     <li><strong>Google AdMob:</strong> advertising (Section 6).</li>
+    <li><strong>Google Analytics for Firebase (Android only):</strong> measuring ad effectiveness (Section 6).</li>
+    <li><strong>Apple AdServices (iOS only):</strong> learning whether an install came from an Apple Ads ad (Section 6).</li>
     <li><strong>Google Gemini:</strong> label reading, only in the smart reading mode you consent to; content may be used by Google to improve its services (4-b).</li>
     <li><strong>Firebase Cloud Messaging and Apple Push Notification service:</strong> delivering notifications.</li>
     <li><strong>OpenFreeMap:</strong> map images (4-d).</li>
@@ -107,6 +119,7 @@
     <li>Reminder records and push notification tokens (iOS): Automatically deleted when the related reminder ends.</li>
     <li>Care Circle records: You can end sharing within the app; you can request deletion of any remaining records by email.</li>
     <li>Feedback messages: Deleted upon request.</li>
+    <li>Ad measurement counters (iOS): These are anonymous daily totals that cannot be matched to anyone, so no record about you exists.</li>
   </ul>
   <p>Label photos are not stored on our servers. Content sent to Google in smart reading mode is subject to Google's terms linked in Section 4-b.</p>
   <p>To request the deletion of your data from our servers, please send an email to <a href="mailto:artcodens@gmail.com">artcodens@gmail.com</a>. Your deletion request will be processed within 30 days.</p>

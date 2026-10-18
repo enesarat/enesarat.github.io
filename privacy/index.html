@@ -64,6 +64,9 @@
   <h3>e) Geri Bildirim</h3>
   <p>Uygulama içinden bize gönderdiğiniz geri bildirim metni, isteğe bağlı olarak yazdığınız isim, platform ve uygulama sürümüyle birlikte sunucularımıza güvenli bir şekilde iletilir.</p>
 
+  <h3 id="reklam-olcumu-ios">f) Reklam Ölçümü (yalnızca iOS)</h3>
+  <p>Uygulamayı bir Apple Ads reklamından indirdiyseniz sunucumuza yalnızca anonim bir günlük sayaç artışı gönderilir (ayrıntılar 6. bölümde). Kimliğiniz, cihaz kimliğiniz ve sağlık verileriniz bu sayaca dahil edilmez.</p>
+
   <h2>5. Veri Saklama ve Güvenlik</h2>
   <p>Yerel verilerinizin ve sunucularımıza iletilen sınırlı teknik verilerin güvenliği bizim için son derece önemlidir. Sunucuyla tüm iletişim şifreli bağlantı (HTTPS) üzerinden yapılır. Uygulamayı işletmek için yalnızca güvenilir ve gerekli hizmetleri kullanıyoruz.</p>
 
@@ -77,11 +80,20 @@
   </ul>
   <p>Google'ın verileri nasıl kullandığı hakkında: <a href="https://policies.google.com/technologies/partner-sites?hl=tr" target="_blank" rel="noopener">Google iş ortaklarının sitelerini veya uygulamalarını kullanmanız</a>.</p>
 
+  <h3 id="reklam-olcumu">Reklamların etkisinin ölçülmesi</h3>
+  <p>Hangi reklamın uygulamayı kurup ilk hatırlatma planını oluşturan kullanıcılar getirdiğini ölçüyoruz. İlaç adı, doz, plan içeriği, ölçüm veya randevu gibi sağlık verileriniz bu ölçüme <strong>hiçbir şekilde dahil edilmez</strong> ve cihazınızda kalır.</p>
+  <ul>
+    <li><strong>Android:</strong> Google Firebase Analytics kullanılır. Uygulamanın açılması ve kullanım süresi gibi otomatik kullanım olayları ile ilk planın oluşturulduğu bilgisi; reklam kimliği, uygulama örneği kimliği, cihaz modeli, işletim sistemi ve dil gibi cihaz bilgileri ve IP adresinden türetilen kaba konumla birlikte Google'a iletilir. Ekran adları ve uygulama içinde girdiğiniz hiçbir içerik gönderilmez. Bu veriler Google Ads'e bağlanarak reklam kampanyalarının değerlendirilmesinde kullanılabilir.</li>
+    <li><strong>iOS:</strong> Firebase Analytics kullanılmaz. Uygulamayı bir Apple Ads reklamından indirdiyseniz reklamın kampanya, reklam grubu ve anahtar kelime numarası Apple'ın AdServices hizmetinden alınır ve yalnızca cihazınızda saklanır; bu işlem izleme izni gerektirmez. Sunucumuza yalnızca "bu kampanyadan bugün bir kurulum / bir ilk plan daha" şeklinde anonim bir günlük toplam gider; kimliğiniz, cihaz kimliğiniz ve sağlık verileriniz gönderilmez.</li>
+  </ul>
+
   <h2>7. Üçüncü Taraflar</h2>
   <p>Verilerinizi kimseye satmıyoruz. Hizmeti sunmak için yalnızca şu hizmet sağlayıcılarını kullanıyoruz:</p>
   <ul>
     <li><strong>Supabase:</strong> Sunucu altyapısı (4. bölümdeki veriler).</li>
     <li><strong>Google AdMob:</strong> Reklamlar (6. bölüm).</li>
+    <li><strong>Google Analytics for Firebase (yalnızca Android):</strong> Reklamların etkisinin ölçülmesi (6. bölüm).</li>
+    <li><strong>Apple AdServices (yalnızca iOS):</strong> Kurulumun Apple Ads reklamından gelip gelmediğinin öğrenilmesi (6. bölüm).</li>
     <li><strong>Google Gemini:</strong> Yalnızca onay verdiğiniz akıllı okuma modunda etiket okuma; içerik Google tarafından hizmet geliştirme amacıyla kullanılabilir (4-b).</li>
     <li><strong>Firebase Cloud Messaging ve Apple Push Bildirim Servisi:</strong> Bildirim iletimi.</li>
     <li><strong>OpenFreeMap:</strong> Harita görselleri (4-d).</li>
@@ -107,6 +119,7 @@
     <li>Hatırlatıcı kayıtları ve push bildirim token'ları (iOS): İlgili hatırlatıcı sona erdiğinde otomatik silinir.</li>
     <li>Bakım Çemberi kayıtları: Paylaşımı uygulama içinden sonlandırabilirsiniz; kalan kayıtların silinmesini e-postayla talep edebilirsiniz.</li>
     <li>Geri bildirim metinleri: Talep üzerine silinir.</li>
+    <li>Reklam ölçüm sayaçları (iOS): Yalnızca anonim günlük toplamlardır ve kimseyle eşleştirilemez; bu nedenle kişiye özel bir kayıt bulunmaz.</li>
   </ul>
   <p>Etiket fotoğrafları sunucularımızda saklanmaz. Akıllı okuma modunda Google'a gönderilen içerik, Google'ın 4-b bölümünde bağlantısı verilen koşullarına tabidir.</p>
   <p>Sunucudaki verilerinizin silinmesini talep etmek için <a href="mailto:artcodens@gmail.com">artcodens@gmail.com</a> adresine e-posta gönderebilirsiniz. Silme talebiniz en geç 30 gün içinde işleme alınır.</p>
