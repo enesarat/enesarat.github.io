@@ -1,47 +1,348 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hapşu</title>
-<meta name="description" content="Hapşu: Planla & Hatırla — ilaç planlama ve hatırlatma uygulaması.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>hapşu — Senden az şey ister.</title>
+<meta name="description" content="Ücretsiz ilaç hatırlatıcın hapşu. Kayıt yok, şifre yok, abonelik yok. Kutuyu göster, planını kur; ilaç saatini o hatırlasın.">
+<meta name="theme-color" content="#1a8ff0">
+<meta property="og:title" content="hapşu — Senden az şey ister.">
+<meta property="og:description" content="İlaç saatini hatırlatan kararlı ortak. Ücretsiz, kayıtsız, aboneliksiz.">
+<meta property="og:image" content="https://enesarat.github.io/icon.png">
 <link rel="icon" href="icon.png">
-<style>
-  :root { --bg:#f6f8f8; --card:#ffffff; --text:#14201f; --muted:#5b6b69; --accent:#1f9d8f; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#0f1514; --card:#18211f; --text:#e8efee; --muted:#9aaba8; --accent:#3cc4b4; }
-  }
-  * { box-sizing:border-box; }
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-         padding:24px 16px; background:var(--bg); color:var(--text);
-         font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:440px; width:100%; background:var(--card); border-radius:24px;
-         padding:40px 28px; text-align:center; }
-  .icon { width:96px; height:96px; border-radius:22px; }
-  h1 { margin:20px 0 4px; font-size:28px; }
-  .tag { margin:0 0 20px; color:var(--accent); font-weight:600; }
-  p { color:var(--muted); line-height:1.55; margin:0 0 12px; }
-  .stores { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:20px; }
-  .stores a { display:block; line-height:0; border-radius:8px; transition:transform .15s; }
-  .stores a:hover { transform:translateY(-2px); }
-  .stores img { height:48px; width:auto; }
-  footer { margin-top:28px; font-size:13px; color:var(--muted); }
-  footer a { color:var(--muted); }
-</style>
+<link rel="preload" href="assets/fonts/Manrope-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/img/sky.jpg" as="image" media="(min-width: 760px)">
+<link rel="stylesheet" href="css/site.css?v=10">
+<script defer src="screens/shots.js?v=10"></script>
+<script defer src="js/ui-screens.js?v=10"></script>
+<script defer src="js/ui-alarm.js?v=10"></script>
+<script defer src="js/ui-extra.js?v=10"></script>
+<script defer src="js/site.js?v=10"></script>
 </head>
 <body>
-<main>
-  <img class="icon" src="icon.png" alt="Hapşu">
-  <h1>Hapşu</h1>
-  <p class="tag">Planla &amp; Hatırla</p>
-  <p>İlaçlarınızı planlayın, dozlarınızı zamanında hatırlayın, yakınlarınızla birlikte takip edin.</p>
-  <p lang="en">Plan your medications, never miss a dose, and keep your loved ones in the loop.</p>
-  <div class="stores">
-    <a href="https://apps.apple.com/tr/app/hapsu-pill-reminder/id6761936573"><img src="badge-appstore-tr.svg" alt="App Store'dan İndirin"></a>
-    <a href="https://play.google.com/store/apps/details?id=com.arat.hapsu"><img src="badge-googleplay-tr.png" alt="Google Play'den İndirin"></a>
+<a class="skip" href="#main">İçeriğe geç</a>
+<div class="edge-top" aria-hidden="true"></div>
+
+<header class="nav" data-nav>
+  <a class="nav-brand" href="#" aria-label="hapşu ana sayfa"><img src="icon.png" alt="" width="34" height="34"><span>hapşu</span></a>
+  <nav class="nav-links" aria-label="Ana menü">
+    <a href="#sifre">Nasıl çalışır?</a>
+    <a href="#alarm">Kritik Alarm</a>
+    <a href="#cember">Bakım Çemberi</a>
+    <a href="#gizlilik">Gizlilik</a>
+  </nav>
+  <a class="nav-cta" href="#indir">Ücretsiz indir</a>
+</header>
+
+<main id="main">
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-sky" aria-hidden="true">
+    <div class="sky-img" data-depth=".25"></div>
+    <div class="rainbow" data-depth=".12"></div>
+    <div class="flare" data-depth=".08"><i></i><i></i><i></i><i></i></div>
+    <div class="sky-tint"></div>
   </div>
-  <footer>İletişim / Contact: <a href="mailto:artcodens@gmail.com">artcodens@gmail.com</a><br>
-    <a href="privacy/">Gizlilik Politikası</a> · <a href="privacy/en/">Privacy Policy</a></footer>
+
+  <div class="hero-copy">
+    <h1 id="hero-title" class="kinetic" data-kinetic>
+      <span class="line">Senden <em>az şey</em> ister,</span>
+      <span class="line">ilaç saatini <em>o</em> hatırlar.</span>
+    </h1>
+
+    <div class="cta-cluster">
+      <span class="float-icon fi-1" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="cap1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9e9f2"/></linearGradient><linearGradient id="cap2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fe0c0"/><stop offset="1" stop-color="#0fa8d8"/></linearGradient></defs><g transform="rotate(-38 24 24)"><rect x="9" y="16" width="30" height="16" rx="8" fill="url(#cap1)"/><path d="M24 16h7a8 8 0 0 1 0 16h-7z" fill="url(#cap2)"/><rect x="12" y="18.5" width="22" height="3" rx="1.5" fill="#fff" opacity=".7"/></g></svg></span>
+      <span class="float-icon fi-2" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 8c-6 0-10 4.6-10 10.5v6.5l-3.5 5.5h27L34 25v-6.5C34 12.6 30 8 24 8z" fill="#ffb547"/><path d="M24 8c-6 0-10 4.6-10 10.5v6.5l-3.5 5.5h13.5V8z" fill="#ffd27a"/><circle cx="24" cy="35" r="4" fill="#f59e0b"/><path d="M36 10a14 14 0 0 1 4 8M12 10a14 14 0 0 0-4 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></span>
+      <span class="float-icon fi-3" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 40s-14-8.4-17.6-17C4 16.4 8 9.6 14.6 9.6c4 0 6.8 2 8.1 4.4h2.6c1.3-2.4 4.1-4.4 8.1-4.4C40 9.6 44 16.4 41.6 23 38 31.6 24 40 24 40z" fill="#ff5d8a"/><path d="M14 15.5c-2.6.4-4.4 2.6-4.4 5.2" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".8"/></svg></span>
+      <span class="float-icon fi-4" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="28" rx="6" fill="#fff"/><g fill="#0f2a3d"><rect x="13" y="16" width="2" height="16"/><rect x="17" y="16" width="1.2" height="16"/><rect x="20" y="16" width="3" height="16"/><rect x="25" y="16" width="1.2" height="16"/><rect x="28" y="16" width="2" height="16"/><rect x="32" y="16" width="1.2" height="16"/></g><rect x="6" y="23" width="36" height="2.4" rx="1.2" fill="#2ee0c5"/></svg></span>
+
+      <div class="cta-row">
+        <a class="btn btn-ink" href="#indir">Ücretsiz indir <span class="btn-arrow" aria-hidden="true">↓</span></a>
+        <button class="btn btn-glass" type="button" data-film-open="kritik-alarm"><span class="play" aria-hidden="true"></span>Filmleri izle <small>6 film</small></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stage" data-hero-stage>
+    <div class="device-slot slot-left"  data-depth="-.10"><div class="device" data-kind="iphone" data-finish="desert"  data-screen="plans"  data-shot="screens/ios-planlar.webp"></div></div>
+    <div class="device-slot slot-right" data-depth="-.10"><div class="device" data-kind="iphone" data-finish="natural" data-screen="intake" data-shot="screens/ios-doz-alma.webp"></div></div>
+    <div class="device-slot slot-main"  data-depth="-.18"><div class="device" data-kind="iphone" data-finish="blue"    data-screen="home"   data-shot="screens/ios-ev.webp"></div></div>
+
+    <div class="glass-card gc-left" data-depth="-.28">
+      <span class="gc-ic gc-mint"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9v6M10 9v6M13 9v6M16.5 9v6" stroke="currentColor" stroke-width="1.8"/></svg></span>
+      <span><b>Kutuyu göster</b><small>Barkod okunur, gerisini o yazar</small></span>
+    </div>
+    <div class="glass-card gc-right-1" data-depth="-.34">
+      <span class="gc-ic gc-red"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.5V13l2.4 1.6M4 5l3-2.5M20 5l-3-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span><b>Kritik Alarm</b><small>iPhone'da sessizde de çalar*</small></span>
+    </div>
+    <div class="glass-card gc-right-2" data-depth="-.22">
+      <span class="gc-ic gc-pink"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-9-8.6C1.6 8 3.6 5 7 5c2 0 3.3 1 4 2.2h2C13.7 6 15 5 17 5c3.4 0 5.4 3 4 6.4C19 15.7 12 20 12 20z" fill="currentColor"/></svg></span>
+      <span><b>Annemin planı</b><small>Sabah dozu alındı · 09:04</small></span>
+    </div>
+  </div>
+
+  <div class="hero-foot">
+    <div class="proof">
+      <span class="proof-k">ÜCRETSİZ</span>
+      <span>Kayıt yok</span><i></i><span>Şifre yok</span><i></i><span>Abonelik yok</span>
+    </div>
+    <p class="hero-note"><b>hapşu</b>, ilaç saatini hatırlatan kararlı ortak. Kutuyu göster, planını kur; gerisini o hatırlasın. iPhone, iPad ve Android'de.</p>
+  </div>
+</section>
+
+<!-- ===================== MARQUEE ===================== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Kayıt yok</span><b>✦</b><span>Şifre yok</span><b>✦</b><span>Abonelik yok</span><b>✦</b><span><em>Kutuyu göster</em></span><b>✦</b><span>Kritik Alarm</span><b>✦</b><span>Canlı Aktivite</span><b>✦</b><span><em>Bakım Çemberi</em></span><b>✦</b><span>PDF sağlık raporu</span><b>✦</b><span>iPhone · iPad · Android</span><b>✦</b>
+    <span>Kayıt yok</span><b>✦</b><span>Şifre yok</span><b>✦</b><span>Abonelik yok</span><b>✦</b><span><em>Kutuyu göster</em></span><b>✦</b><span>Kritik Alarm</span><b>✦</b><span>Canlı Aktivite</span><b>✦</b><span><em>Bakım Çemberi</em></span><b>✦</b><span>PDF sağlık raporu</span><b>✦</b><span>iPhone · iPad · Android</span><b>✦</b>
+  </div>
+</div>
+
+<!-- ===================== 01 ŞİFRE ===================== -->
+<section class="chapter ch-signup" id="sifre" aria-labelledby="sifre-title">
+  <div class="capsule cap-a" data-depth=".22" aria-hidden="true"></div>
+  <div class="wrap split">
+    <div class="copy">
+      <p class="kicker"><span>01</span> Senden şifre istemez</p>
+      <h2 id="sifre-title" class="kinetic" data-kinetic>Şifreni unutabilirsin. <em>Çünkü hiç kurmadın.</em></h2>
+      <p class="lede">Bir alarm kurmak için e-posta, şifre, doğum tarihi… hiçbiri yok. Uygulamayı aç, başla. Profilini bile istersen sonra tamamlarsın.</p>
+      <div class="torn-form" data-reveal>
+        <span>E-posta</span><span>Şifre</span><span>Şifre (tekrar)</span><span>Telefon</span><span>Doğum tarihi</span>
+        <strong>Başla <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></strong>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="halo halo-mint" aria-hidden="true"></div>
+      <div class="device-slot tilt-r" data-reveal><div class="device" data-kind="iphone" data-finish="natural" data-screen="welcome" data-shot="screens/ios-karsilama.webp"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 02 YAZMAK ===================== -->
+<section class="chapter ch-scan" id="ekle" aria-labelledby="ekle-title">
+  <div class="capsule cap-b" data-depth=".3" aria-hidden="true"></div>
+  <div class="wrap split reverse">
+    <div class="copy">
+      <p class="kicker"><span>02</span> Senden yazmanı istemez</p>
+      <h2 id="ekle-title" class="kinetic" data-kinetic>Sen kutuyu tut. <em>Yazması onun işi.</em></h2>
+      <p class="lede">Barkodu okut ya da etiketi kameraya göster; ilacın adı, formu ve adedi gelsin. Planı üç adımda kur: kimlik, doz, öğün.</p>
+      <ol class="steps" data-reveal>
+        <li><b>01</b><span>Kutuyu göster</span></li>
+        <li><b>02</b><span>Dozunu seç</span></li>
+        <li><b>03</b><span>Gerisini o hatırlasın</span></li>
+      </ol>
+      <p class="fine">18.000+ barkodluk katalog cihazında; internet yokken de çalışır. Etiket okumada cihaz içi okuma ya da onayınla Akıllı okuma.</p>
+    </div>
+    <div class="visual">
+      <div class="halo halo-sky" aria-hidden="true"></div>
+      <div class="device-slot tilt-l" data-reveal><div class="device" data-kind="iphone" data-finish="black" data-screen="scan" data-shot="screens/ios-barkod.webp?v=10" data-own-island></div></div>
+      <div class="glass-chip chip-scan" data-reveal><span class="dot-ok"></span>Barkod tanındı</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 KRİTİK ALARM (gece) ===================== -->
+<section class="night" id="alarm" aria-labelledby="alarm-title">
+  <div class="night-sky" aria-hidden="true"><div class="stars"></div><div class="aurora"></div></div>
+
+  <div class="night-intro wrap">
+    <p class="kicker kicker-night"><span>03</span> Senden hatırlamanı istemez</p>
+    <h2 id="alarm-title" class="kinetic" data-kinetic>Telefonun sessizde. <em>Ya ilacın?</em></h2>
+    <p class="lede">Standart bir bildirim sessizde susabilir. Kestirirken, ders çalışırken, meditasyondayken. hapşu'nun Kritik Alarm'ı kolay susmaz.</p>
+  </div>
+
+  <div class="story" data-story>
+    <div class="story-sticky">
+      <div class="story-copy" aria-live="polite">
+        <div class="story-step" data-step="0"><span class="tag">03:00 · SESSİZ MOD</span><h3>Doz saati gelir, <em>geçer…</em></h3><p>Sessizdeki telefonda sıradan bir hatırlatma hiçbir şey duyurmayabilir.</p></div>
+        <div class="story-step" data-step="1"><span class="tag">iPHONE'DA</span><h3>Sessizde de <em>çalar.</em></h3><p>Kritik Uyarı izniyle hapşu, sessiz modu ve Odak'ı aşarak sesli hatırlatır.</p></div>
+        <div class="story-step" data-step="2"><span class="tag">CANLI AKTİVİTE</span><h3>Kilit ekranında, <em>gözünün önünde.</em></h3><p>Doz vaktinde canlı kart açılır; geri sayım işler. Kullan, ertele ya da atla.</p></div>
+        <div class="story-step" data-step="3"><span class="tag">ANDROID'DE</span><h3>Tam ekran <em>alarm.</em></h3><p>Seni arayan dakik dostuna yanıt vermeyi unutma. Kaydır: Ertele ya da Kullan.</p></div>
+        <ol class="story-dots" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+      </div>
+
+      <div class="story-stage">
+        <div class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="silence-glass" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.5 17.8A7.5 7.5 0 0 1 10.2 4.3 7.5 7.5 0 1 0 16.5 17.8z" fill="currentColor"/></svg></div>
+        <div class="device-slot story-ios"><div class="device" data-kind="iphone" data-finish="black" data-screen="ioslock" data-live></div></div>
+        <div class="device-slot story-android"><div class="device" data-kind="android" data-finish="obsidian" data-screen="androidalarm" data-live></div></div>
+        <div class="la-float" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="levels wrap" id="seviye">
+    <div class="levels-copy">
+      <p class="kicker kicker-night"><span>✦</span> Üç bildirim seviyesi</p>
+      <h2 class="kinetic" data-kinetic>Nazik de olabilir, <em>inatçı da.</em></h2>
+      <p class="lede">Planı kurarken gününe uygun olanı seç: işitme sağlığına, planın önemine, doz saatinde nerede olacağına göre.</p>
+      <div class="scenes" role="group" aria-label="Örnek durumlar">
+        <button type="button" data-scene="0"><i class="sd sd0"></i>Kütüphanede</button>
+        <button type="button" data-scene="0"><i class="sd sd0"></i>Bebek uyurken</button>
+        <button type="button" data-scene="1"><i class="sd sd1"></i>Toplantıda, yolda</button>
+        <button type="button" data-scene="2"><i class="sd sd2"></i>Gece, derin uykuda</button>
+      </div>
+    </div>
+    <div class="level-card" data-levels>
+      <div class="lc-head">
+        <span class="lc-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1z" fill="currentColor"/></svg>BİLDİRİM SEVİYESİ</span>
+        <div class="os-switch" role="group" aria-label="Telefon türü"><button type="button" data-os="ios" aria-pressed="true">iPhone</button><button type="button" data-os="android" aria-pressed="false">Android</button></div>
+      </div>
+      <div class="lc-row" role="group" aria-label="Seviye">
+        <span class="lc-fill" aria-hidden="true"></span>
+        <button type="button" data-level="0" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.3 19a1.9 1.9 0 0 0 3.4 0" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Normal</b><small data-sub></small></button>
+        <button type="button" data-level="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><b>Orta</b><small data-sub></small></button>
+        <button type="button" data-level="2" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 13l2 2 4-4M4 5l3-2.5M20 5l-3-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>İleri</b><small data-sub></small></button>
+      </div>
+      <p class="lc-desc" data-desc aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="persist wrap" data-persist>
+    <p class="persist-lead">Yanıt vermezsen…</p>
+    <div class="timeline">
+      <div class="tl-line"><i></i></div>
+      <div class="tl-stop s0"><b>03:00</b><span>Doz vakti</span></div>
+      <div class="tl-stop s1"><b>+15 dk</b><span>Tekrar sorar</span></div>
+      <div class="tl-stop s2"><b>+30 dk</b><span>Yine sorar</span></div>
+      <div class="tl-dash"><i></i><i></i><i></i></div>
+    </div>
+    <p class="persist-punch"><em>İnatçıdır.</em></p>
+    <p class="fine fine-night">*iPhone'da Kritik Uyarı izniyle; Canlı Aktivite iOS 17.2 ve sonrasında. Android'de tam ekran alarm izniyle; sessiz moddaki davranış cihaza göre değişir.</p>
+  </div>
+</section>
+
+<!-- ===================== 04 BAKIM ÇEMBERİ ===================== -->
+<section class="chapter ch-care" id="cember" aria-labelledby="cember-title">
+  <div class="wrap">
+    <div class="copy center">
+      <p class="kicker"><span>04</span> Senden yalnız kalmanı istemez</p>
+      <h2 id="cember-title" class="kinetic" data-kinetic>İki şehir. <em>Tek bakım çemberi.</em></h2>
+      <p class="lede">Uzaktasın ama yanındasın. QR kodla bağlan, yakınının planını gör. Dozu gecikirse haberin olsun; bir dokunuşla “Hatırlattım” de.</p>
+    </div>
+    <div class="care-stage" data-reveal>
+      <svg class="care-arc" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="arcg" x1="0" x2="1"><stop offset="0" stop-color="#16b4ea"/><stop offset=".5" stop-color="#ff5d8a"/><stop offset="1" stop-color="#2ee0a6"/></linearGradient></defs><path d="M200 300 C330 40 670 40 800 300" fill="none" stroke="url(#arcg)" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/></svg>
+      <div class="care-heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-9-8.6C1.6 8 3.6 5 7 5c2 0 3.3 1 4 2.2h2C13.7 6 15 5 17 5c3.4 0 5.4 3 4 6.4C19 15.7 12 20 12 20z" fill="currentColor"/></svg></div>
+      <figure class="care-side">
+        <div class="device-slot"><div class="device" data-kind="iphone" data-finish="desert" data-screen="home" data-shot="screens/ios-bakim-davet.webp"></div></div>
+        <figcaption><small>ÇEMBERİ KUR</small>QR kodla ya da kodla, tek dokunuşta.</figcaption>
+      </figure>
+      <figure class="care-side">
+        <div class="device-slot"><div class="device" data-kind="iphone" data-finish="natural" data-screen="care" data-shot="screens/ios-bakim-hatirlattim.webp"></div></div>
+        <figcaption><small>TAKİPTE KAL</small>Gecikirse haberin olsun, hatırlat.</figcaption>
+      </figure>
+    </div>
+    <p class="fine center">Bakım Çemberi yakınının planını izlemeni sağlar; planı düzenlemez. iPhone ↔ Android arasında çalışır.</p>
+  </div>
+</section>
+
+<!-- ===================== 05 GALİBA + 06 UTANMAK (bento) ===================== -->
+<section class="chapter ch-bento" aria-label="Rapor ve rozetler">
+  <div class="wrap bento">
+    <article class="tile tile-report">
+      <div class="tile-copy">
+        <p class="kicker"><span>05</span> Senden “galiba” demeni istemez</p>
+        <h2 class="kinetic" data-kinetic>Hafızan değil, <em>kaydın konuşsun.</em></h2>
+        <p class="lede">Doz geçmişin, tansiyon ve kan şekeri günlüklerin, randevuların. Hepsi tek PDF raporda; muayeneye bir dokunuşla hazırsın.</p>
+      </div>
+      <div class="tile-visual"><div class="device-slot" data-reveal><div class="device" data-kind="iphone" data-finish="natural" data-screen="report" data-shot="screens/ios-saglik-raporu.webp"></div></div></div>
+    </article>
+    <article class="tile tile-badge">
+      <div class="tile-copy">
+        <p class="kicker"><span>06</span> Senden utanmanı istemez</p>
+        <h2 class="kinetic" data-kinetic>Yeniden başlamanın da <em>bir rozeti var.</em></h2>
+        <p class="lede">Seri kırıldı diye kırmızı çarpı yok. Kaçırdığın dozdan sonra devam etmek de sayılır. 30 rozet, hiçbiri ceza değil.</p>
+      </div>
+      <div class="tile-visual"><div class="device-slot" data-reveal><div class="device" data-kind="iphone" data-finish="blue" data-screen="badges" data-shot="screens/ios-rozetler.webp"></div></div></div>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== FİLMLER ===================== -->
+<section class="films" id="filmler" aria-labelledby="filmler-title">
+  <div class="films-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap films-head">
+    <div>
+      <p class="kicker kicker-night"><span>▶</span> Filmler</p>
+      <h2 id="filmler-title" class="kinetic" data-kinetic>Altı kısa film. <em>Altı özel güç.</em></h2>
+    </div>
+    <div class="films-nav" role="group" aria-label="Film karuseli">
+      <button class="lg-btn" type="button" data-reel-prev aria-label="Önceki film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+      <button class="lg-btn" type="button" data-reel-next aria-label="Sonraki film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="reel" data-reel tabindex="0" aria-roledescription="karusel" aria-label="hapşu filmleri">
+    <div class="reel-pad" aria-hidden="true"></div>
+    <article class="reel-card" data-film-id="sifre-yok" data-title="Şifre yok" data-sub="Senden şifre istemez" data-dur="49 sn"></article>
+    <article class="reel-card" data-film-id="kutuyu-tut" data-title="Kutuyu tut" data-sub="Senden yazmanı istemez" data-dur="47 sn"></article>
+    <article class="reel-card" data-film-id="kritik-alarm" data-title="Kritik Alarm" data-sub="Senden hatırlamanı istemez" data-dur="53 sn"></article>
+    <article class="reel-card" data-film-id="bakim-cemberi" data-title="Bakım Çemberi" data-sub="Senden yalnız kalmanı istemez" data-dur="33 sn"></article>
+    <article class="reel-card" data-film-id="galiba-degil" data-title="Galiba değil" data-sub="Senden “galiba” demeni istemez" data-dur="25 sn"></article>
+    <article class="reel-card" data-film-id="herkesin-cebinde" data-title="Herkesin cebinde" data-sub="iPhone, iPad ve Android'de" data-dur="28 sn"></article>
+    <div class="reel-pad" aria-hidden="true"></div>
+  </div>
+  <div class="reel-dots" role="tablist" aria-label="Film seç" data-reel-dots></div>
+</section>
+
+<!-- ===================== GİZLİLİK ===================== -->
+<section class="chapter ch-privacy" id="gizlilik" aria-labelledby="gizlilik-title">
+  <div class="wrap privacy">
+    <div class="shield" aria-hidden="true"><svg viewBox="0 0 80 90"><path d="M40 5 70 17v25c0 20-15 34-30 42C25 76 10 62 10 42V17Z"/><path d="m27 43 9 9 18-20"/></svg></div>
+    <div>
+      <p class="kicker"><span>✦</span> Sana ait olan, sana ait</p>
+      <h2 id="gizlilik-title" class="kinetic" data-kinetic>Sunucumuz ilacının <em>adını bilmez.</em></h2>
+      <p class="lede">İlaç adı sunucumuza gönderilmez, telefonunda eklenir. Profil bilgilerin de telefonunda kalır.</p>
+      <details>
+        <summary>Şeffaf olalım: küçük yazılar burada <span aria-hidden="true">+</span></summary>
+        <div>
+          <p>Akıllı okumayı seçersen etiket fotoğrafı onayınla Google Gemini'ye gönderilir. İstersen yalnızca cihaz içinde okuma kullanabilirsin.</p>
+          <p>Bakım Çemberi'nde sunucu rastgele plan kodunu ve doz saatini bilir. hapşu reklam desteklidir; reklam ve ölçüm hizmetlerine sağlık dışı teknik veriler gönderilebilir.</p>
+          <a href="https://enesarat.github.io/privacy/" target="_blank" rel="noopener">Gizlilik politikasını oku ↗</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== KAPANIŞ ===================== -->
+<section class="closing" id="indir" aria-labelledby="indir-title">
+  <div class="closing-sky" aria-hidden="true"><div class="rainbow rainbow-closing"></div></div>
+  <img class="closing-icon" src="assets/img/app-icon.png" alt="hapşu uygulama ikonu" width="112" height="112">
+  <h2 id="indir-title" class="kinetic" data-kinetic>hapşu! <em>Çok yaşa.</em></h2>
+  <p class="closing-lede">İndir. Planını kur. Gününe dön.</p>
+  <div class="stores">
+    <a href="https://apps.apple.com/tr/app/hapsu-pill-reminder/id6761936573" aria-label="App Store'dan indir"><img src="badge-appstore-tr.svg" alt="App Store'dan indirin" width="150" height="50"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.arat.hapsu" aria-label="Google Play'den indir"><img src="badge-googleplay-tr.png" alt="Google Play'den indirin" width="168" height="50"></a>
+  </div>
+  <p class="closing-meta">iPhone · iPad · Android telefon ve tablet<br>Ücretsiz · Abonelik yok · Kayıt yok · Reklam destekli</p>
+</section>
 </main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a class="nav-brand" href="#" aria-label="Başa dön"><img src="icon.png" alt="" width="30" height="30"><span>hapşu</span></a>
+    <nav aria-label="Alt menü"><a href="https://enesarat.github.io/privacy/">Gizlilik</a><a href="https://enesarat.github.io/privacy/en/" lang="en">Privacy</a><a href="mailto:artcodens@gmail.com">Merhaba de ↗</a></nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>İlaç takibi için. Tedavi yerine değil.</span>
+    <a class="maker" href="mailto:artcodens@gmail.com"><span>ENES TARAFINDAN, ÖZENLE.</span><img src="assets/img/atcodens.svg" alt="atcodens" width="105" height="15"></a>
+    <span>© <span data-year>2026</span> hapşu</span>
+  </div>
+</footer>
+
+<dialog class="film" data-film aria-labelledby="film-title">
+  <div class="film-stage">
+    <button class="lg-btn film-prev" type="button" data-film-prev aria-label="Önceki film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+    <div class="film-frame">
+      <video controls playsinline preload="none"></video>
+      <div class="film-meta"><b id="film-title" data-film-title></b><span data-film-sub></span></div>
+    </div>
+    <button class="lg-btn film-next" type="button" data-film-next aria-label="Sonraki film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button class="lg-btn lg-sm film-close" type="button" data-film-close aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</dialog>
 </body>
 </html>
