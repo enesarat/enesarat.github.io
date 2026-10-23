@@ -127,8 +127,8 @@ body.scrolled:not(.night-on) .nav-cta { background: var(--ink); color: #fff; }
 .hero-stage > * { position: absolute; }
 .slot-main { --w: 300px; left: calc(50% - 150px); top: 8px; z-index: 3; }
 .slot-left, .slot-right { --w: 262px; top: 96px; z-index: 1; }
-.slot-left { left: calc(50% - 395px); transform: perspective(1800px) rotateY(24deg) rotateZ(-7deg); }
-.slot-right { left: calc(50% + 133px); transform: perspective(1800px) rotateY(-24deg) rotateZ(6deg); }
+.slot-left { left: calc(50% - 395px); transform: perspective(1800px) rotateY(24deg) rotateZ(-7deg); --ex: -5.4em; }
+.slot-right { left: calc(50% + 133px); transform: perspective(1800px) rotateY(-24deg) rotateZ(6deg); --ex: 5.4em; }
 
 .glass-card { pointer-events: auto; display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 12px; border-radius: 20px; z-index: 4; color: var(--ink);
   background: linear-gradient(130deg, rgba(255,255,255,.85), rgba(255,255,255,.55)); border: 1px solid rgba(255,255,255,.9);
@@ -156,62 +156,66 @@ body.scrolled:not(.night-on) .nav-cta { background: var(--ink); color: #fff; }
 
 /* =================================================================== CİHAZ ÇERÇEVELERİ
    Ölçüler iPhone 17 Pro'dan: gövde 71,5 × 150 mm, kalınlık 8,75 mm, ekran 402 × 874 pt.
-   Birim cqw = gövde genişliğinin %1'i. Gövde, arkaya doğru dizilmiş katmanlarla gerçek kalınlık kazanır;
+   Birim em = gövde genişliğinin %1'i (font-size: genişlik / 100).
+   Kalınlık 3B bağlama (preserve-3d) bırakılmaz: Safari onu düzleştirip yan bandı yok edebiliyor. Bunun yerine her
+   telefonun açısından yan bandın izdüşümü hesaplanır (--ex/--ey, em): katmanlar ekran düzleminde yakın kenara doğru
+   kaydırılır, ardından yuvanın perspektif dönüşü hepsini birlikte büker. Her tarayıcıda aynı çizilir.
+   --ex = T · sin(açıY) / cos(açıY), --ey = T · sin(açıX); düz telefonlarda 0. Gövde, arkaya doğru dizilmiş katmanlarla gerçek kalınlık kazanır;
    telefon döndürüldüğünde yakın kenar ve köşeler 3B görünür. */
-.device-slot { width: var(--w, 300px); transform-style: preserve-3d; }
-.device { --T: 12cqw; position: relative; width: 100%; aspect-ratio: 100 / 213; container-type: inline-size; transform-style: preserve-3d;
-  --m1: #f4f4f2; --m2: #bfc0be; --m3: #6f7174; --r: 15.4cqw; }
-.device[data-kind='android'] { --T: 12.4cqw; aspect-ratio: 412 / 880; --r: 12.4cqw; }
+.device-slot { width: var(--w, 300px); }
+.device { --T: 12em; position: relative; width: 100%; aspect-ratio: 100 / 213; font-size: calc(var(--w, 300px) / 100);
+  --m1: #f4f4f2; --m2: #bfc0be; --m3: #6f7174; --r: 15.4em; }
+.device[data-kind='android'] { --T: 12.4em; aspect-ratio: 412 / 880; --r: 12.4em; }
 .device[data-finish='desert'] { --m1: #f8ead9; --m2: #cdb196; --m3: #84695a; }
 .device[data-finish='blue'] { --m1: #d3deea; --m2: #6e8199; --m3: #2f3c52; }
 .device[data-finish='black'] { --m1: #a3a5a9; --m2: #3b3c3f; --m3: #141517; }
 .device[data-finish='obsidian'] { --m1: #8a8d93; --m2: #2a2c30; --m3: #101113; }
 .device[data-finish='mint'] { --m1: #f3fcf7; --m2: #bfe2d0; --m3: #74a38e; }
 /* derinlik katmanları: titanyum yan bant (önde parlak pah, ortada fırçalı metal, arkada gölge) */
-.dv-depth { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
-.dv-depth i { position: absolute; inset: 0; border-radius: var(--r); transform: translateZ(calc(var(--z) * var(--T) * -1));
+.dv-depth { position: absolute; inset: 0; pointer-events: none; }
+.dv-depth i { position: absolute; inset: 0; border-radius: var(--r); transform: translate(calc(var(--z) * var(--ex, 0em)), calc(var(--z) * var(--ey, 0em)));
   background:
-    linear-gradient(180deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,.06) 18%, transparent 40%, transparent 62%, rgba(0,0,0,.12) 86%, rgba(0,0,0,.26) 100%),
-    linear-gradient(90deg, var(--m3) 0%, var(--m1) 2.2%, var(--m2) 9%, var(--m2) 91%, var(--m1) 97.8%, var(--m3) 100%);
-  box-shadow: inset 0 0 0 60cqw var(--tint); backface-visibility: visible; }
+    linear-gradient(180deg, rgba(255,255,255,.3) 0%, rgba(255,255,255,.08) 16%, transparent 38%, transparent 64%, rgba(0,0,0,.12) 86%, rgba(0,0,0,.26) 100%),
+    var(--m2);
+  box-shadow: inset 0 0 0 60em var(--tint); }
 .dv-depth i:first-child { background: linear-gradient(160deg, var(--m1), var(--m2) 40%, var(--m3));
-  box-shadow: inset 0 0 0 60cqw rgba(0,0,0,.18), 0 6cqw 10cqw -3cqw rgba(4, 30, 60, .38), 0 24cqw 40cqw -16cqw rgba(4, 30, 60, .5); }
+  box-shadow: inset 0 0 0 60em rgba(0,0,0,.18), 0 6em 10em -3em rgba(4, 30, 60, .38), 0 24em 40em -16em rgba(4, 30, 60, .5); }
 .dv-body { position: absolute; inset: 0; border-radius: var(--r);
   background:
     linear-gradient(180deg, rgba(255,255,255,.4), transparent 4%, transparent 96%, rgba(0,0,0,.25)),
     linear-gradient(90deg, var(--m3) 0%, var(--m1) 1.1%, var(--m2) 2.8%, var(--m2) 97.2%, var(--m1) 98.9%, var(--m3) 100%);
-  box-shadow: 0 0 0 .2cqw rgba(0,0,0,.3), inset 0 0 0 .28cqw rgba(255,255,255,.3); }
+  box-shadow: 0 0 0 .2em rgba(0,0,0,.3), inset 0 0 0 .28em rgba(255,255,255,.3); }
 .device[data-kind='android'] .dv-body { background:
     linear-gradient(180deg, rgba(255,255,255,.3), transparent 3%, transparent 97%, rgba(0,0,0,.22)),
     linear-gradient(90deg, var(--m3) 0%, var(--m1) 1.4%, var(--m2) 2.4%, var(--m2) 97.6%, var(--m1) 98.6%, var(--m3) 100%); }
 /* tuşlar yan bandın ortasında durur */
-.dv-key { position: absolute; width: 1.1cqw; border-radius: .6cqw; transform: translateZ(calc(var(--T) * -.5));
-  background: linear-gradient(90deg, var(--m3), var(--m1) 40%, var(--m2) 70%, var(--m3)); box-shadow: 0 0 0 .1cqw rgba(0,0,0,.25); }
-.dv-key.k1 { left: -.8cqw; top: 18.5%; height: 5.4%; }
-.dv-key.k2 { left: -.8cqw; top: 27.5%; height: 9.4%; }
-.dv-key.k3 { left: -.8cqw; top: 39%; height: 9.4%; }
-.dv-key.k4 { right: -.8cqw; top: 30%; height: 14.5%; }
+.dv-key { position: absolute; width: 1.1em; border-radius: .6em; transform: translate(calc(var(--ex, 0em) * .5), calc(var(--ey, 0em) * .5));
+  background: linear-gradient(90deg, var(--m3), var(--m1) 40%, var(--m2) 70%, var(--m3)); box-shadow: 0 0 0 .1em rgba(0,0,0,.25); }
+.dv-key.k1 { left: -.8em; top: 18.5%; height: 5.4%; }
+.dv-key.k2 { left: -.8em; top: 27.5%; height: 9.4%; }
+.dv-key.k3 { left: -.8em; top: 39%; height: 9.4%; }
+.dv-key.k4 { right: -.8em; top: 30%; height: 14.5%; }
 .device[data-kind='android'] .dv-key.k1, .device[data-kind='android'] .dv-key.k2 { display: none; }
-.device[data-kind='android'] .dv-key.k3 { left: auto; right: -.8cqw; top: 22%; height: 6.5%; }
+.device[data-kind='android'] .dv-key.k3 { left: auto; right: -.8em; top: 22%; height: 6.5%; }
 .device[data-kind='android'] .dv-key.k4 { top: 31%; height: 13%; }
 /* ön yüz: siyah çerçeve, ekran, ada, cam parlaması (z-fighting olmasın diye hafifçe öne alınır) */
-.dv-bezel { position: absolute; inset: 1.05cqw; border-radius: calc(var(--r) - 1cqw); background: #020304; transform: translateZ(.04cqw);
-  box-shadow: inset 0 0 0 .3cqw #1a1c1f, inset 0 0 0 .62cqw #050607; }
-.dv-screen { position: absolute; inset: 1.85cqw; border-radius: calc(var(--r) - 2.9cqw); overflow: hidden; background: #0b0d10; transform: translateZ(.08cqw); }
+.dv-bezel { position: absolute; inset: 1.05em; border-radius: calc(var(--r) - 1em); background: #020304; transform: translateZ(.04em);
+  box-shadow: inset 0 0 0 .3em #1a1c1f, inset 0 0 0 .62em #050607; }
+.dv-screen { position: absolute; inset: 1.85em; border-radius: calc(var(--r) - 2.9em); overflow: hidden; background: #0b0d10; transform: translateZ(.08em); }
 .dv-screen > .h-root, .dv-screen > .i2, .dv-screen > .a2, .dv-screen > .di-root, .dv-screen > .fx { transform: scale(var(--k, .76)); transform-origin: 0 0; border-radius: 0; }
 .dv-screen > img.shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 /* Dinamik Ada: genişlik 125 pt, yükseklik 37 pt, ekranın üstünden 11 pt aşağıda */
-.ph-island { position: absolute; z-index: 6; left: 50%; top: 4.5cqw; width: 29.9cqw; height: 8.86cqw; transform: translate3d(-50%, 0, .12cqw); border-radius: 5cqw; background: #000;
-  box-shadow: 0 0 0 .12cqw rgba(255,255,255,.04); }
-.ph-island::after { content: ''; position: absolute; right: 3cqw; top: 50%; width: 2.7cqw; height: 2.7cqw; transform: translateY(-50%); border-radius: 50%;
-  background: radial-gradient(circle at 38% 36%, #4a5d7a 0 12%, #1a2433 32%, #070a0f 62%); box-shadow: 0 0 0 .35cqw #0a0b0d; }
-.device[data-kind='android'] .ph-island { width: 3.9cqw; height: 3.9cqw; top: 4.6cqw; border-radius: 50%;
-  background: radial-gradient(circle at 40% 36%, #4a5d7a 0 14%, #121822 40%, #040506 66%); box-shadow: 0 0 0 .45cqw #000; }
+.ph-island { position: absolute; z-index: 6; left: 50%; top: 4.5em; width: 29.9em; height: 8.86em; transform: translate3d(-50%, 0, .12em); border-radius: 5em; background: #000;
+  box-shadow: 0 0 0 .12em rgba(255,255,255,.04); }
+.ph-island::after { content: ''; position: absolute; right: 3em; top: 50%; width: 2.7em; height: 2.7em; transform: translateY(-50%); border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #4a5d7a 0 12%, #1a2433 32%, #070a0f 62%); box-shadow: 0 0 0 .35em #0a0b0d; }
+.device[data-kind='android'] .ph-island { width: 3.9em; height: 3.9em; top: 4.6em; border-radius: 50%;
+  background: radial-gradient(circle at 40% 36%, #4a5d7a 0 14%, #121822 40%, #040506 66%); box-shadow: 0 0 0 .45em #000; }
 .device[data-kind='android'] .ph-island::after { display: none; }
 .device[data-screen='ioslock'] .ph-island, .device[data-screen='androidalarm'] .ph-island, .device[data-own-island] .ph-island { display: none; }
-.dv-glare { position: absolute; inset: 1.85cqw; z-index: 7; border-radius: calc(var(--r) - 2.9cqw); pointer-events: none; transform: translateZ(.16cqw);
+.dv-glare { position: absolute; inset: 1.85em; z-index: 7; border-radius: calc(var(--r) - 2.9em); pointer-events: none; transform: translateZ(.16em);
   background: linear-gradient(115deg, rgba(255,255,255,.17) 0%, rgba(255,255,255,.05) 22%, transparent 36%, transparent 80%, rgba(255,255,255,.05) 100%);
-  box-shadow: inset 0 0 0 .18cqw rgba(255,255,255,.06); }
+  box-shadow: inset 0 0 0 .18em rgba(255,255,255,.06); }
 
 /* =================================================================== MARQUEE */
 .marquee { position: relative; z-index: 3; overflow: hidden; padding: 22px 0; background: var(--ink); color: #fff; }
@@ -234,8 +238,8 @@ h2 em { display: inline; font-size: 1.1em; line-height: .9; background: linear-g
 .copy.center .lede { margin-inline: auto; }
 .visual { position: relative; display: grid; place-items: center; min-height: 640px; }
 .visual .device-slot { --w: min(320px, 72vw); position: relative; z-index: 2; }
-.tilt-r { transform: perspective(1600px) rotateY(-24deg) rotateX(5deg) rotateZ(2deg); }
-.tilt-l { transform: perspective(1600px) rotateY(24deg) rotateX(5deg) rotateZ(-2deg); }
+.tilt-r { transform: perspective(1600px) rotateY(-24deg) rotateX(5deg) rotateZ(2deg); --ex: 5.4em; --ey: 1em; }
+.tilt-l { transform: perspective(1600px) rotateY(24deg) rotateX(5deg) rotateZ(-2deg); --ex: -5.4em; --ey: 1em; }
 .halo { position: absolute; width: 560px; height: 560px; border-radius: 50%; filter: blur(30px); opacity: .9; }
 .halo-mint { background: radial-gradient(circle, rgba(46,224,166,.55), rgba(18,199,224,.25) 45%, transparent 70%); }
 .halo-sky { background: radial-gradient(circle, rgba(19,176,242,.5), rgba(46,224,166,.22) 45%, transparent 70%); }
@@ -422,8 +426,8 @@ h2 em { display: inline; font-size: 1.1em; line-height: .9; background: linear-g
 .care-stage { position: relative; display: flex; justify-content: center; gap: clamp(60px, 18vw, 300px); margin-top: 70px; }
 .care-side { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 22px; position: relative; z-index: 2; }
 .care-side .device-slot { --w: min(280px, 38vw); }
-.care-side:first-of-type .device-slot { transform: perspective(1600px) rotateY(16deg) rotateZ(-3deg); }
-.care-side:last-of-type .device-slot { transform: perspective(1600px) rotateY(-16deg) rotateZ(3deg); }
+.care-side:first-of-type .device-slot { transform: perspective(1600px) rotateY(16deg) rotateZ(-3deg); --ex: -3.45em; }
+.care-side:last-of-type .device-slot { transform: perspective(1600px) rotateY(-16deg) rotateZ(3deg); --ex: 3.45em; }
 .care-side figcaption { text-align: center; font-weight: 700; font-size: 16px; letter-spacing: -.02em; }
 .care-side small { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--muted); margin-bottom: 6px; }
 .care-arc { position: absolute; z-index: 1; left: 0; right: 0; top: -40px; width: 100%; height: 420px; }

@@ -36,7 +36,7 @@
     }
   })
   // yan bant katmanları: önde parlak pah, ortada mat metal, arkaya doğru koyulaşır
-  const LAYERS = 14
+  const LAYERS = 26
   const depth = Array.from({ length: LAYERS }, (_, i) => {
     const z = (i + 1) / LAYERS
     const tint = z < .12 ? `rgba(255,255,255,${(.35 - z * 2).toFixed(2)})`
