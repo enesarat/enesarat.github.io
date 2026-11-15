@@ -18,22 +18,30 @@
   </div>
 
   <h1>Privacy Policy for Hapşu</h1>
-  <p class="date">Last updated: October 2026</p>
+  <p class="date">Last updated: November 2026</p>
 
-  <p>Enes Arat ("us", "we", or "our") operates the Hapşu mobile application (the "Service").</p>
-  <p>This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.</p>
+  <p>Enes Arat ("us", "we", or "our") operates the Hapşu mobile application (the "Service") and is the data controller under Turkey's Personal Data Protection Law No. 6698 ("KVKK").</p>
+  <p>This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data. Information required under KVKK and your rights are in Section 10.</p>
 
-  <h2>1. No Account Required &amp; Anonymity</h2>
-  <p>We strongly believe in your privacy. You are not required to create an account to use Hapşu. We do not collect, store, or request personally identifiable information such as your name, email address, or phone number. Any details you optionally enter on the profile page stay on your device.</p>
+  <h2>1. No Account Required</h2>
+  <p>We strongly believe in your privacy. You are not required to create an account to use Hapşu; we do not ask for an email address, phone number or password.</p>
+  <p>Any details you optionally enter on the profile page (first name, last name, gender, date of birth and profile photo) are stored only on your device and are not sent to our servers. You can share your name or phone number only by your own choice, in two places: the optional name field in the feedback form (4-e) and the Care Circle share code (4-c).</p>
 
   <h2>2. Health and Medication Data (Local Storage)</h2>
-  <p>Hapşu allows you to track medication schedules and health logs (e.g. blood pressure, blood glucose). Your medication data, plans, dose history, health measurements and the health reports you create are stored locally on your device. We do not collect this data into an account, back it up to the cloud, or sync it. The limited data sent to our servers so that certain features can work is described item by item in Section 4.</p>
+  <p>Hapşu allows you to track medication schedules and health logs (e.g. blood pressure, blood glucose). Your medication data, plans, dose history, health measurements, appointments and the health reports you create are stored locally on your device. We do not collect this data into an account, back it up to the cloud, or sync it. The limited data sent to our servers so that certain features can work is described item by item in Section 4.</p>
+
+  <h3>Backup file</h3>
+  <p>If you wish, you can export your data to a single file under <em>Backup / Restore</em> in the menu. The file contains your plans, dose history, the medicine names you added, your profile, settings, blood pressure and blood glucose readings, and badges; appointments, measurement reminders and Care Circle are not included. A backup is created only when you create it.</p>
+  <p>The backup file is <strong>not encrypted</strong> and is not sent to us. You decide where to save it (e.g. Files, iCloud Drive, Google Drive) and whom to share it with; there it is subject to that service's terms and is outside our reach. Because it contains health data, we recommend keeping it somewhere you trust.</p>
+
+  <h3>Your phone's own backups</h3>
+  <p>If your phone's backup feature (iCloud Backup or Android Auto Backup) is on, the app's data may be included in the operating system's backup. These backups are kept in your Apple or Google account and are outside our reach; you can manage them in your phone's settings.</p>
 
   <h2>3. Permissions</h2>
   <p>Hapşu requests the permissions below only when you use the related feature. Declining a permission does not prevent you from using the rest of the app.</p>
   <ul>
     <li><strong>Notifications and Alarms</strong> (including time-sensitive "Critical Alerts" and Live Activities): to show your medication reminders at the right time.</li>
-    <li><strong>Camera:</strong> to read a medicine box barcode or a prescription/medicine label, and to scan Care Circle QR codes.</li>
+    <li><strong>Camera:</strong> to read a medicine box barcode or a prescription/medicine label, to scan Care Circle QR codes and, if you wish, to take a profile photo.</li>
     <li><strong>Photos:</strong> to pick a profile photo from your gallery.</li>
     <li><strong>Calendar:</strong> to add your doctor's appointment to your device's calendar.</li>
     <li><strong>Location:</strong> to show pharmacies near you on the map. Your location is used on your device and is not sent to our servers.</li>
@@ -41,49 +49,70 @@
   </ul>
 
   <h2>4. Data Sent to Our Servers</h2>
-  <p>While we do not collect personal profiles, we use a secure cloud backend (Supabase) to deliver some features. None of this data is linked to your name, email address or phone number.</p>
+  <p>While we do not collect personal profiles, we use a secure cloud backend (Supabase) to deliver some features. None of the data below is linked to an account, your email address or your phone number.</p>
 
   <h3>a) Reminders, Live Activities and Critical Alerts (iOS only)</h3>
   <p>So that Live Activities and Critical Alerts can be shown even when the app is closed, only the device's anonymous push token, an internal ID number the app assigns to the medication (it contains no information about the medication) and the dose time are temporarily sent to the server. <strong>The medication name is not sent to the server</strong>; the name shown in the notification is added on your device. These records are deleted automatically when the reminder ends.</p>
+  <p>The first time you choose the Medium or Advanced level, the app asks for your consent to this. If you do not consent, nothing is sent to the server; the critical notification at dose time and the 15/30-minute repeats keep working on your device, and only the 30-second repeat loop and Live Activities while the app is closed are not available. You can withdraw your consent under <em>Privacy choices</em> in the menu; the server records are then deleted.</p>
 
   <h3>b) Label Reading with the Camera</h3>
   <p>The first time you scan a prescription or medicine label with the camera, the app asks how the label should be read:</p>
   <ul>
     <li><strong>On device only:</strong> The photo never leaves your device; the text is read on your device and no data is sent to our server or to Google.</li>
-    <li><strong>Smart reading:</strong> Reading still starts on your device. When on-device reading is not enough (e.g. a stylized brand name, handwriting or a folded label), the photo is sent through our server to Google's Gemini AI service so that the text can be read correctly. This mode can only be used after you read this notice in the app and give your consent.</li>
+    <li><strong>Smart reading:</strong> Reading still starts on your device. When on-device reading is not enough (e.g. a stylized brand name, handwriting or a folded label), the photo is sent through our server to Google's Gemini AI service so that the text can be read correctly; in doing so, the photo is transferred abroad, to Google's servers. This mode can only be used after you read this notice in the app and give your consent.</li>
   </ul>
   <p>Your choice is remembered; you can change it at any time at the top of the camera screen or under <em>Label reading</em> in the menu. You can withdraw your smart reading consent in the same place; after that, labels are read on your device only and no photo is sent. You can also add your medicine by hand without using the camera. The photo is not stored by us. Barcode scanning happens entirely on your device.</p>
   <p>We use this service under Google's unpaid (free) terms. Under these terms Google may use the submitted photos and the extracted text to provide, improve and develop its products and services (including AI models), and this content may be read by human reviewers at Google. For this reason, if the label shows your name, national ID number or prescription number, we recommend covering them before taking the photo. Details: <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API Additional Terms of Service</a>.</p>
 
   <h3>c) Care Circle</h3>
-  <p>When you share a plan with someone close to you, the plan details (medication name, times, etc.) are transferred directly from device to device by QR code or share code. For live follow-up, only a random plan reference, dose times, whether a dose was taken or skipped, and the device's push token, platform, time zone and language are sent to the server. No medication name, diagnosis or note is sent to the server.</p>
+  <p>When you share a plan with someone close to you, the plan details are transferred directly from device to device by QR code or share code. The code contains the medicine name, dose and times of the plans you select, your time zone and, if you added them, your name and phone number (so the other person can call you from the app). An invite is valid for 24 hours and can be used once.</p>
+  <p>The code is <strong>not encrypted</strong>; it is only checked for tampering. If you send it through an app such as WhatsApp, SMS or email, this information passes through that app. The most private way is to scan the QR code with both phones side by side.</p>
+  <p><strong>Live follow-up is optional.</strong> When sharing, you choose whether to share "with live follow-up" or "without live follow-up". If you choose live follow-up, with your consent only a random plan reference, dose times, whether a dose was taken or skipped, and the device's push token, platform, time zone and language are sent to the server. No medicine name, dose, diagnosis, note, name or phone number is sent to the server. If you share without live follow-up, nothing is sent to the server; the plans are still set up on the other person's phone and they get a reminder at dose time, only the dose status is not shown live. You can turn off live follow-up for each bond separately; the bond's server record is then deleted.</p>
 
   <h3>d) On-Duty Pharmacies</h3>
   <p>For the on-duty pharmacy list, only the province and district you select are sent to our server. Map images are loaded from OpenFreeMap; as part of normal internet traffic this service can see your IP address and the map area being viewed.</p>
 
   <h3>e) Feedback</h3>
-  <p>If you choose to submit feedback through the app, the text, the name you optionally enter, the platform and the app version are sent securely to our servers.</p>
+  <p>If you submit feedback through the app, the text is sent to our servers together with an optional name (if your profile has a name, the field is pre-filled with it and you can clear it), the platform and the app version. So that you can later delete your messages from within the app, a one-way code derived from a secret key kept on your device is also stored with the message; it cannot be reversed.</p>
 
   <h3 id="ad-measurement-ios">f) Ad Measurement (iOS only)</h3>
   <p>If you downloaded the app from an Apple Ads ad, only an anonymous daily counter increment is sent to our server (see Section 6). Your identity, device identifiers and health data are not part of this counter.</p>
 
-  <h2>5. Data Storage and Security</h2>
-  <p>The security of your local data and of the limited technical data sent to our servers is strictly important to us. All communication with the server uses an encrypted connection (HTTPS). We only use trusted services necessary to operate the app.</p>
+  <h3 id="ad-free-interest">g) Interest in an Ad-Free Version</h3>
+  <p>The app may occasionally ask whether you would like an ad-free version (a card on the home screen, a switch in the menu, or a line on the rewarded ad screen). We count whether people are interested in an ad-free version only as daily totals that are not linked to you; your answer is stored only on your phone. Only an increment of "one more view or answer today on this platform, on this screen" is sent to our server; your identity, device identifiers and health data are not sent.</p>
+
+  <h2>5. Data Retention and Security</h2>
+  <p>All communication with the server uses an encrypted connection (HTTPS). Server tables grant only the access the app needs. We only use trusted services necessary to operate the app.</p>
+  <p>Data on our servers is kept at most for these periods:</p>
+  <ul>
+    <li><strong>Reminder and alarm records (iOS):</strong> until the related reminder ends; then deleted automatically.</li>
+    <li><strong>Care Circle records:</strong> while the sharing continues, or until you delete them.</li>
+    <li><strong>Feedback messages:</strong> until you delete them or ask us to.</li>
+    <li><strong>Ad measurement counters (iOS):</strong> anonymous daily totals that are not about any individual.</li>
+    <li><strong>Ad-free interest counters:</strong> anonymous daily totals that are not about any individual.</li>
+  </ul>
+  <p>Our servers are located in the European Union, in Germany (Frankfurt).</p>
 
   <h2>6. Advertising</h2>
-  <p>To stay free, Hapşu shows ads through Google AdMob. Ads are shown only after you complete an action such as logging a dose, saving a measurement or creating a plan, or as optional rewarded ads once the free uses of features such as the camera, barcode and reports run out. Reminders and notifications never depend on ads.</p>
-  <p>Google may process your device's advertising ID, IP address and device information to serve and measure ads and to prevent abuse. Your health and medication data is <strong>never</strong> shared with advertising providers.</p>
+  <p>To stay free, Hapşu shows ads through Google AdMob. Ads are shown in two cases:</p>
+  <ul>
+    <li><strong>After you complete an action:</strong> e.g. logging a dose, creating a medication plan, saving a measurement or appointment, or a Care Circle action. On Android, an ad may also be shown after you log a dose from a notification if your phone is unlocked; if it is locked, no ad is shown.</li>
+    <li><strong>As optional rewarded ads:</strong> when the daily free uses of features such as the camera, barcode and reports run out, if you choose to watch one.</li>
+  </ul>
+  <p>Reminders and alarms never depend on ads; an ad never prevents a reminder or alarm from being shown.</p>
+  <p>Google may process your device's advertising ID, IP address and device information to serve and measure ads and to prevent abuse. Your health and medication data is <strong>never shared</strong> with advertising providers.</p>
+  <p>Ads are personalized only if you allow it. If you do not, ads are still shown but not personalized; even then Google may process technical data such as your IP address and device information to deliver the ad, limit how often the same ad appears, and prevent fraud.</p>
   <ul>
     <li><strong>iOS:</strong> The advertising identifier (IDFA) is used only if you choose "Allow" instead of "Ask App Not to Track". You can change this at any time in <em>Settings → Privacy &amp; Security → Tracking</em>.</li>
-    <li><strong>Android:</strong> You can reset or delete your advertising ID in <em>Settings → Google → Ads</em>.</li>
+    <li><strong>Android:</strong> On first launch, your separate consent is asked for "Personalized ads"; you can change your choice under <em>Privacy choices</em> in the menu. You can also reset or delete your advertising ID in <em>Settings → Google → Ads</em>.</li>
     <li><strong>European Economic Area, United Kingdom and Switzerland:</strong> Your consent for personalized ads is requested in the app through Google's consent form.</li>
   </ul>
   <p>How Google uses data: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a>.</p>
 
   <h3 id="ad-measurement">Measuring ad effectiveness</h3>
-  <p>We measure which ads bring users who install the app and create their first reminder plan. Your health data, such as medication names, doses, plan details, measurements or appointments, is <strong>never</strong> included in this measurement and stays on your device.</p>
+  <p>We measure which ads bring users who install the app and create their first reminder plan. Your health data, such as medication names, doses, plan details, measurements or appointments, is <strong>never included</strong> in this measurement and stays on your device.</p>
   <ul>
-    <li><strong>Android:</strong> We use Google Firebase Analytics. Automatic usage events such as app opens and engagement time, and the fact that a first plan was created, are sent to Google together with device information such as your advertising ID, an app instance ID, device model, operating system and language, and a coarse location derived from your IP address. Screen names and anything you enter in the app are not sent. This data may be linked to Google Ads to evaluate ad campaigns.</li>
+    <li><strong>Android:</strong> Google Firebase Analytics is used only if you consent to "Ad measurement" on first launch; if you do not, no measurement data is sent. You can withdraw your consent under <em>Privacy choices</em> in the menu. If you consented, automatic usage events such as app opens and engagement time, and the fact that a first plan was created, are sent to Google together with device information such as your advertising ID, an app instance ID, device model, operating system and language, and a coarse location derived from your IP address. Screen names and anything you enter in the app are not sent. This data may be linked to Google Ads to evaluate ad campaigns.</li>
     <li><strong>iOS:</strong> Firebase Analytics is not used. If you downloaded the app from an Apple Ads ad, the ad's campaign, ad group and keyword numbers are obtained from Apple's AdServices and stored only on your device; this does not require tracking permission. Our server receives only an anonymous daily total, such as "one more install / first plan from this campaign today"; no identity, device identifier or health data is sent.</li>
   </ul>
 
@@ -103,31 +132,67 @@
   <p>Hapşu is not directed at children under 13 and does not knowingly collect data from children.</p>
 
   <h2 id="data-deletion">9. Deletion of Your Data</h2>
-  <p>Hapşu allows you to delete your stored data through the following methods:</p>
-  <h3>a) Local Data on Your Device</h3>
-  <p>The following data types are stored only on your device and can be deleted directly within the app:</p>
-  <ul>
-    <li>Personal information (name, email, phone, address): You can clear these by editing your profile page.</li>
-    <li>Medication records and plans: You can delete each medication individually.</li>
-    <li>Dose history (taken/skipped logs): Automatically cleared when the related medication is deleted.</li>
-    <li>Profile photo: You can remove it from your profile page.</li>
-    <li>All app data: Uninstalling the app from your device permanently deletes all local data.</li>
-  </ul>
-  <h3>b) Data Stored on Servers</h3>
-  <p>The following data may be temporarily stored on our servers:</p>
-  <ul>
-    <li>Reminder records and push notification tokens (iOS): Automatically deleted when the related reminder ends.</li>
-    <li>Care Circle records: You can end sharing within the app; you can request deletion of any remaining records by email.</li>
-    <li>Feedback messages: Deleted upon request.</li>
-    <li>Ad measurement counters (iOS): These are anonymous daily totals that cannot be matched to anyone, so no record about you exists.</li>
-  </ul>
-  <p>Label photos are not stored on our servers. Content sent to Google in smart reading mode is subject to Google's terms linked in Section 4-b.</p>
-  <p>To request the deletion of your data from our servers, please send an email to <a href="mailto:artcodens@gmail.com">artcodens@gmail.com</a>. Your deletion request will be processed within 30 days.</p>
 
-  <h2>10. Changes To This Privacy Policy</h2>
-  <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page.</p>
+  <h3>a) In the app: "Delete my data"</h3>
+  <p>Under <em>Delete my data</em> at the bottom of the menu, you first see where your data is kept, then choose what to delete:</p>
+  <ul>
+    <li>Medications and dose history</li>
+    <li>Appointments and measurement reminders</li>
+    <li>Blood pressure and blood glucose readings</li>
+    <li>Care Circle</li>
+    <li>Feedback messages</li>
+    <li>Everything: in addition to the above, also deletes your profile, badges and settings; the app returns to its first-launch state (language and theme are kept).</li>
+  </ul>
+  <p>You confirm by pressing and holding the button. Depending on your choice, <strong>the records on our servers are deleted too</strong>: the Care Circle record, your feedback messages and reminder/alarm records. Because there is no account, ownership of these records is proven with a secret key kept on your device. If there is no internet connection, the data on your phone is deleted immediately and the server-side deletion completes once you are back online.</p>
 
-  <h2>11. Contact Us</h2>
+  <h3>b) Other ways</h3>
+  <ul>
+    <li>You can edit or remove your profile details and profile photo on the profile page.</li>
+    <li>You can delete medications, plans and readings one by one; deleting a medication also deletes its dose history.</li>
+    <li>Uninstalling the app deletes all local data on your device. However, this also deletes the key that proves the server records are yours; so if you want the server records deleted, use <em>Delete my data</em> first or email us.</li>
+  </ul>
+
+  <h3>c) What we cannot delete</h3>
+  <ul>
+    <li>Data sent to Google for ads, measurement and smart reading is subject to Google's own terms (Section 6 and 4-b). You can reset or delete your Android advertising ID.</li>
+    <li>Backup files you create and your phone's iCloud/Google backups (Section 2) are under your control.</li>
+    <li>Ad measurement counters (iOS) are anonymous daily totals and hold no record about any individual.</li>
+    <li>Ad-free interest counters are anonymous daily totals and hold no record about any individual. The answer on your phone is deleted with "Delete my data → Everything".</li>
+  </ul>
+  <p>You can also send your deletion request by email to <a href="mailto:artcodens@gmail.com">artcodens@gmail.com</a>. Your request will be completed free of charge within 30 days at the latest.</p>
+
+  <h2 id="kvkk">10. KVKK Privacy Notice (Short)</h2>
+  <p><strong>Data controller:</strong> Enes Arat · <a href="mailto:artcodens@gmail.com">artcodens@gmail.com</a></p>
+  <p>Data is collected electronically through the information you enter while using the app and the technical information your device sends automatically. Which data is processed, why, on which legal ground and where it goes:</p>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Data</th><th>Why</th><th>Legal ground</th><th>Where it goes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td data-label="Data">Profile, medications, plans, dose history, readings, appointments</td><td data-label="Why">Your use of the app</td><td data-label="Legal ground">Never reaches us; stays only on your phone</td><td data-label="Where it goes">Nowhere</td></tr>
+      <tr><td data-label="Data">Push token, random medication ID, dose time (iOS Medium/Advanced)</td><td data-label="Why">Alarm loop and Live Activities while the app is closed</td><td data-label="Legal ground">Your explicit consent (when you first choose the level)</td><td data-label="Where it goes">Supabase (Germany), Apple</td></tr>
+      <tr><td data-label="Data">Random plan reference, dose times, taken/skipped status, push token, platform, time zone, language (Care Circle live follow-up)</td><td data-label="Why">Telling the person close to you about dose status and delays</td><td data-label="Legal ground">Your explicit consent (when sharing); for the caregiver's push token, performance of a contract (Art. 5(2)(c))</td><td data-label="Where it goes">Supabase (Germany), Apple, Google</td></tr>
+      <tr><td data-label="Data">Label photo (smart reading)</td><td data-label="Why">Reading the label</td><td data-label="Legal ground">Your explicit consent (on first use)</td><td data-label="Where it goes">Google Gemini, via Supabase (Germany)</td></tr>
+      <tr><td data-label="Data">Feedback text, optional name, platform, version, deletion code</td><td data-label="Why">Reading your message, fixing bugs, verifying your deletion request</td><td data-label="Legal ground">Legitimate interest (Art. 5(2)(f))</td><td data-label="Where it goes">Supabase (Germany)</td></tr>
+      <tr><td data-label="Data">Province and district you select</td><td data-label="Why">Listing on-duty pharmacies</td><td data-label="Legal ground">Not personal data</td><td data-label="Where it goes">Supabase (Germany)</td></tr>
+      <tr><td data-label="Data">IP address, map area viewed</td><td data-label="Why">Loading the map</td><td data-label="Legal ground">Performance of a contract (Art. 5(2)(c))</td><td data-label="Where it goes">OpenFreeMap</td></tr>
+      <tr><td data-label="Data">Usage events, advertising ID, app instance ID, device information, coarse location (Android)</td><td data-label="Why">Measuring ad effectiveness</td><td data-label="Legal ground">Your explicit consent (on first launch, "Ad measurement")</td><td data-label="Where it goes">Google Firebase</td></tr>
+      <tr><td data-label="Data">Advertising ID, IP address, device information</td><td data-label="Why">Personalized ads</td><td data-label="Legal ground">Your explicit consent (Android: on first launch; iOS: tracking permission)</td><td data-label="Where it goes">Google AdMob</td></tr>
+      <tr><td data-label="Data">IP address, device information</td><td data-label="Why">Showing non-personalized ads, limiting their frequency, preventing fraud</td><td data-label="Legal ground">Legitimate interest (Art. 5(2)(f)): keeping the app free</td><td data-label="Where it goes">Google AdMob</td></tr>
+      <tr><td data-label="Data">Your email address and message (if you write to us)</td><td data-label="Why">Answering your request</td><td data-label="Legal ground">Legal obligation (Art. 5(2)(ç))</td><td data-label="Where it goes">Our email provider (Google)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>Transfers abroad:</strong> Our servers are in Germany, and Google's and Apple's servers are also outside Turkey. The data in the table (except what stays on your phone) is therefore transferred abroad. For processing based on explicit consent, this transfer is also stated on the consent screen.</p>
+  <p><strong>Withdrawing consent:</strong> You can withdraw each consent separately under <em>Privacy choices</em> in the menu. From that moment, processing for that purpose stops and the records kept on our server for that purpose are deleted. Not giving consent does not prevent you from using the app.</p>
+  <p><strong>Your rights (KVKK Article 11):</strong> You have the right to learn whether your data is processed, to request information, to learn the purpose and to whom it is transferred, to request correction or deletion, to have this notified to the parties it was transferred to, to object to a result against you arising solely from automated analysis, and to claim compensation for damage caused by unlawful processing.</p>
+  <p>Because we keep no accounts, we cannot see the data on your phone; you manage it yourself in the app (Section 9). You can send requests to <a href="mailto:artcodens@gmail.com">artcodens@gmail.com</a>; they are answered free of charge within 30 days at the latest. If you find the answer insufficient, you can file a complaint with the Turkish Personal Data Protection Board.</p>
+
+  <h2>11. Changes To This Privacy Policy</h2>
+  <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the date at the top.</p>
+
+  <h2>12. Contact Us</h2>
   <p>If you have any questions about this Privacy Policy, please contact us by email: <a href="mailto:artcodens@gmail.com">artcodens@gmail.com</a></p>
 
   <footer><a class="brand" href="../../">artcodens</a></footer>
