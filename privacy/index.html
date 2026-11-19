@@ -70,7 +70,7 @@
   <p><strong>Canlı takip isteğe bağlıdır.</strong> Paylaşırken "canlı takiple" veya "canlı takip olmadan" paylaşmayı siz seçersiniz. Canlı takibi seçerseniz, onayınızla sunucuya yalnızca rastgele bir plan referansı, doz saatleri, dozun alındı/atlandı durumu, cihazın push token'ı, platformu, saat dilimi ve dili iletilir. İlaç adı, doz, tanı, not, adınız veya telefon numaranız sunucuya gönderilmez. Canlı takip olmadan paylaşırsanız sunucuya hiçbir şey gönderilmez; planlar yakınınızın telefonuna yine kurulur ve doz vaktinde ona hatırlatma gelir, yalnızca doz durumu canlı görünmez. Canlı takibi her bağ için ayrı ayrı kapatabilirsiniz; kapattığınızda o bağın sunucudaki kaydı silinir.</p>
 
   <h3>d) Nöbetçi Eczaneler</h3>
-  <p>Nöbetçi eczane listesi için yalnızca seçtiğiniz il ve ilçe bilgisi sunucumuza gönderilir. Harita görselleri OpenFreeMap üzerinden yüklenir; bu hizmet, standart internet trafiğinin parçası olarak IP adresinizi ve görüntülenen harita bölgesini görebilir.</p>
+  <p>Nöbetçi eczane listesi için seçtiğiniz il ve ilçe bilgisi, uygulamanın doğrulama bilgisiyle (4-h) birlikte sunucumuza gönderilir. Harita görselleri OpenFreeMap üzerinden yüklenir; bu hizmet, standart internet trafiğinin parçası olarak IP adresinizi ve görüntülenen harita bölgesini görebilir.</p>
 
   <h3>e) Geri Bildirim</h3>
   <p>Uygulama içinden bize gönderdiğiniz geri bildirim metni; isteğe bağlı isim (profilinizde ad varsa alan onunla doldurulur, dilerseniz silebilirsiniz), platform ve uygulama sürümüyle birlikte sunucularımıza iletilir. Mesajlarınızı daha sonra uygulama içinden silebilmeniz için, cihazınızda tutulan gizli bir anahtardan türetilen ve geri çözülemeyen bir kod da mesajla birlikte saklanır.</p>
@@ -81,6 +81,14 @@
   <h3 id="reklamsiz-surum-ilgisi">g) Reklamsız Sürüme İlgi</h3>
   <p>Uygulama zaman zaman reklamsız bir sürüm isteyip istemediğinizi sorar (ana ekranda bir kart, menüde bir anahtar ya da ödüllü reklam ekranında bir satır). Reklamsız bir sürüme ilgi gösterip göstermediğinizi, kimliğinizle ilişkilendirilmeyen günlük toplam sayılar olarak sayarız; cevabınız yalnızca telefonunuzda saklanır. Sunucumuza yalnızca "bugün bu platformda, bu ekranda bir gösterim ya da bir cevap daha" artışı gider; kimliğiniz, cihaz kimliğiniz ve sağlık verileriniz gönderilmez.</p>
 
+  <h3 id="uygulama-dogrulama">h) Uygulamanın Doğrulanması (Kötüye Kullanımın Önlenmesi)</h3>
+  <p>Nöbetçi eczane ve akıllı okuma isteklerinin gerçekten Hapşu uygulamasından geldiğini doğrulamak ve bu hizmetlerin toplu olarak çekilmesini önlemek için uygulama doğrulaması kullanırız. Bu doğrulama sağlık verisi ya da uygulamaya girdiğiniz bir içerik taşımaz.</p>
+  <ul>
+    <li><strong>Android:</strong> Uygulama, Google Play Integrity ve Firebase App Check aracılığıyla Google'dan kısa süreli bir doğrulama belirteci alır. Google bunun için uygulamanın Google Play'den yüklendiğini ve değiştirilmediğini kontrol eder; bu sırada cihaz ve uygulama hakkında teknik bilgiler Google'a iletilir. Belirteç, nöbetçi eczane ve akıllı okuma istekleriyle birlikte sunucumuza gönderilir.</li>
+    <li><strong>iOS:</strong> Uygulama, Apple'ın App Attest hizmetiyle telefonunuzda yalnızca bu uygulamaya ait bir anahtar üretir; Apple bu anahtarın gerçek bir Hapşu kurulumuna ait olduğunu onaylar. Sunucumuzda bu anahtarın açık kısmı ve özeti saklanır; 6 ay kullanılmazsa otomatik silinir, gerekirse uygulama yenisini üretir. Bu kayıt adınızla, ilaçlarınızla ya da başka bir verinizle ilişkilendirilmez.</li>
+    <li><strong>Sunucuda:</strong> Aşırı kullanımı sınırlamak için IP adresiniz ve doğrulama belirteciniz, her gün değişen gizli bir değerle geri çözülemeyecek şekilde özetlenir ve o gün sorgulanan illerle birlikte en fazla iki gün tutulur. iOS'ta doğrulama isteklerini sınırlamak için IP adresinin özeti birkaç dakika saklanır. Ayrıca platforma ve doğrulama sonucuna göre kişiye özel olmayan günlük toplamlar tutulur.</li>
+  </ul>
+
   <h2>5. Veri Saklama ve Güvenlik</h2>
   <p>Sunucuyla tüm iletişim şifreli bağlantı (HTTPS) üzerinden yapılır. Sunucudaki tablolara yalnızca uygulamanın ihtiyaç duyduğu erişim tanınır. Uygulamayı işletmek için yalnızca güvenilir ve gerekli hizmetleri kullanıyoruz.</p>
   <p>Sunucudaki veriler en fazla şu süre boyunca saklanır:</p>
@@ -90,6 +98,7 @@
     <li><strong>Geri bildirim mesajları:</strong> Siz silene veya silinmesini isteyene kadar.</li>
     <li><strong>Reklam ölçüm sayaçları (iOS):</strong> Kişiye özel olmayan anonim günlük toplamlardır.</li>
     <li><strong>Reklamsız sürüme ilgi sayaçları:</strong> Kişiye özel olmayan anonim günlük toplamlardır.</li>
+    <li><strong>Uygulama doğrulama kayıtları:</strong> IP ve belirteç özetleri en fazla iki gün; iOS doğrulama anahtarı (açık anahtar ve özeti) son kullanımdan 6 ay sonra otomatik silinir.</li>
   </ul>
   <p>Sunucularımız Avrupa Birliği'nde, Almanya'da (Frankfurt) bulunur.</p>
 
@@ -126,6 +135,8 @@
     <li><strong>Google Gemini:</strong> Yalnızca onay verdiğiniz akıllı okuma modunda etiket okuma; içerik Google tarafından hizmet geliştirme amacıyla kullanılabilir (4-b).</li>
     <li><strong>Firebase Cloud Messaging ve Apple Push Bildirim Servisi:</strong> Bildirim iletimi.</li>
     <li><strong>OpenFreeMap:</strong> Harita görselleri (4-d).</li>
+    <li><strong>Google Play Integrity ve Firebase App Check (yalnızca Android):</strong> Uygulamanın doğrulanması (4-h).</li>
+    <li><strong>Apple App Attest (yalnızca iOS):</strong> Uygulamanın doğrulanması (4-h).</li>
   </ul>
 
   <h2>8. Çocukların Gizliliği</h2>
@@ -177,6 +188,9 @@
       <tr><td data-label="Veri">Geri bildirim metni, isteğe bağlı ad, platform, sürüm, silme kodu</td><td data-label="Neden">Mesajınızı okumak, hataları düzeltmek, silme talebinizi doğrulamak</td><td data-label="Hukuki sebep">Meşru menfaat (m.5/2-f)</td><td data-label="Nereye gider">Supabase (Almanya)</td></tr>
       <tr><td data-label="Veri">Seçtiğiniz il ve ilçe</td><td data-label="Neden">Nöbetçi eczaneleri listelemek</td><td data-label="Hukuki sebep">Kişisel veri değildir</td><td data-label="Nereye gider">Supabase (Almanya)</td></tr>
       <tr><td data-label="Veri">IP adresi, görüntülenen harita bölgesi</td><td data-label="Neden">Haritayı yüklemek</td><td data-label="Hukuki sebep">Sözleşmenin ifası (m.5/2-c)</td><td data-label="Nereye gider">OpenFreeMap</td></tr>
+      <tr><td data-label="Veri">Doğrulama belirteci, cihaz ve uygulama bütünlüğü bilgisi (Android)</td><td data-label="Neden">İsteklerin gerçek uygulamadan geldiğini doğrulamak, kötüye kullanımı önlemek</td><td data-label="Hukuki sebep">Meşru menfaat (m.5/2-f)</td><td data-label="Nereye gider">Google (Play Integrity, Firebase), Supabase (Almanya)</td></tr>
+      <tr><td data-label="Veri">Doğrulama anahtarı ve özeti (iOS)</td><td data-label="Neden">İsteklerin gerçek uygulamadan geldiğini doğrulamak, kötüye kullanımı önlemek</td><td data-label="Hukuki sebep">Meşru menfaat (m.5/2-f)</td><td data-label="Nereye gider">Apple, Supabase (Almanya)</td></tr>
+      <tr><td data-label="Veri">IP adresi ve belirteç özeti, sorgulanan il</td><td data-label="Neden">Aşırı kullanımı sınırlamak</td><td data-label="Hukuki sebep">Meşru menfaat (m.5/2-f)</td><td data-label="Nereye gider">Supabase (Almanya)</td></tr>
       <tr><td data-label="Veri">Kullanım olayları, reklam kimliği, uygulama örneği kimliği, cihaz bilgisi, kaba konum (Android)</td><td data-label="Neden">Reklamların etkisini ölçmek</td><td data-label="Hukuki sebep">Açık rızanız (ilk açılışta, "Reklam ölçümü")</td><td data-label="Nereye gider">Google Firebase</td></tr>
       <tr><td data-label="Veri">Reklam kimliği, IP adresi, cihaz bilgisi</td><td data-label="Neden">Kişiselleştirilmiş reklam</td><td data-label="Hukuki sebep">Açık rızanız (Android: ilk açılışta; iOS: izleme izni)</td><td data-label="Nereye gider">Google AdMob</td></tr>
       <tr><td data-label="Veri">IP adresi, cihaz bilgisi</td><td data-label="Neden">Kişiselleştirilmemiş reklamı göstermek, sıklığını sınırlamak, sahtekârlığı önlemek</td><td data-label="Hukuki sebep">Meşru menfaat (m.5/2-f): uygulamanın ücretsiz kalması</td><td data-label="Nereye gider">Google AdMob</td></tr>

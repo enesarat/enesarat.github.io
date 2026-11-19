@@ -70,7 +70,7 @@
   <p><strong>Live follow-up is optional.</strong> When sharing, you choose whether to share "with live follow-up" or "without live follow-up". If you choose live follow-up, with your consent only a random plan reference, dose times, whether a dose was taken or skipped, and the device's push token, platform, time zone and language are sent to the server. No medicine name, dose, diagnosis, note, name or phone number is sent to the server. If you share without live follow-up, nothing is sent to the server; the plans are still set up on the other person's phone and they get a reminder at dose time, only the dose status is not shown live. You can turn off live follow-up for each bond separately; the bond's server record is then deleted.</p>
 
   <h3>d) On-Duty Pharmacies</h3>
-  <p>For the on-duty pharmacy list, only the province and district you select are sent to our server. Map images are loaded from OpenFreeMap; as part of normal internet traffic this service can see your IP address and the map area being viewed.</p>
+  <p>For the on-duty pharmacy list, the province and district you select are sent to our server together with the app's verification information (4-h). Map images are loaded from OpenFreeMap; as part of normal internet traffic this service can see your IP address and the map area being viewed.</p>
 
   <h3>e) Feedback</h3>
   <p>If you submit feedback through the app, the text is sent to our servers together with an optional name (if your profile has a name, the field is pre-filled with it and you can clear it), the platform and the app version. So that you can later delete your messages from within the app, a one-way code derived from a secret key kept on your device is also stored with the message; it cannot be reversed.</p>
@@ -81,6 +81,14 @@
   <h3 id="ad-free-interest">g) Interest in an Ad-Free Version</h3>
   <p>The app may occasionally ask whether you would like an ad-free version (a card on the home screen, a switch in the menu, or a line on the rewarded ad screen). We count whether people are interested in an ad-free version only as daily totals that are not linked to you; your answer is stored only on your phone. Only an increment of "one more view or answer today on this platform, on this screen" is sent to our server; your identity, device identifiers and health data are not sent.</p>
 
+  <h3 id="app-verification">h) App Verification (Preventing Abuse)</h3>
+  <p>We use app verification to confirm that on-duty pharmacy and smart reading requests really come from the Hapşu app and to prevent these services from being scraped in bulk. This verification carries no health data and nothing you enter in the app.</p>
+  <ul>
+    <li><strong>Android:</strong> The app gets a short-lived verification token from Google through Google Play Integrity and Firebase App Check. To issue it, Google checks that the app was installed from Google Play and has not been modified; technical information about the device and the app is sent to Google in the process. The token is sent to our server together with on-duty pharmacy and smart reading requests.</li>
+    <li><strong>iOS:</strong> Using Apple's App Attest service, the app creates a key on your phone that belongs only to this app, and Apple confirms that the key belongs to a genuine Hapşu installation. Our server stores the public part of this key and its hash; it is deleted automatically if unused for 6 months, and the app creates a new one when needed. This record is not linked to your name, your medicines or any other data of yours.</li>
+    <li><strong>On our server:</strong> To limit excessive use, your IP address and verification token are hashed irreversibly with a secret value that changes every day, and kept for at most two days together with the provinces queried that day. On iOS, a hash of the IP address is kept for a few minutes to limit verification requests. We also keep daily totals by platform and verification result that are not about any individual.</li>
+  </ul>
+
   <h2>5. Data Retention and Security</h2>
   <p>All communication with the server uses an encrypted connection (HTTPS). Server tables grant only the access the app needs. We only use trusted services necessary to operate the app.</p>
   <p>Data on our servers is kept at most for these periods:</p>
@@ -90,6 +98,7 @@
     <li><strong>Feedback messages:</strong> until you delete them or ask us to.</li>
     <li><strong>Ad measurement counters (iOS):</strong> anonymous daily totals that are not about any individual.</li>
     <li><strong>Ad-free interest counters:</strong> anonymous daily totals that are not about any individual.</li>
+    <li><strong>App verification records:</strong> IP and token hashes for at most two days; the iOS verification key (public key and its hash) is deleted automatically 6 months after its last use.</li>
   </ul>
   <p>Our servers are located in the European Union, in Germany (Frankfurt).</p>
 
@@ -126,6 +135,8 @@
     <li><strong>Google Gemini:</strong> label reading, only in the smart reading mode you consent to; content may be used by Google to improve its services (4-b).</li>
     <li><strong>Firebase Cloud Messaging and Apple Push Notification service:</strong> delivering notifications.</li>
     <li><strong>OpenFreeMap:</strong> map images (4-d).</li>
+    <li><strong>Google Play Integrity and Firebase App Check (Android only):</strong> app verification (4-h).</li>
+    <li><strong>Apple App Attest (iOS only):</strong> app verification (4-h).</li>
   </ul>
 
   <h2>8. Children's Privacy</h2>
@@ -177,6 +188,9 @@
       <tr><td data-label="Data">Feedback text, optional name, platform, version, deletion code</td><td data-label="Why">Reading your message, fixing bugs, verifying your deletion request</td><td data-label="Legal ground">Legitimate interest (Art. 5(2)(f))</td><td data-label="Where it goes">Supabase (Germany)</td></tr>
       <tr><td data-label="Data">Province and district you select</td><td data-label="Why">Listing on-duty pharmacies</td><td data-label="Legal ground">Not personal data</td><td data-label="Where it goes">Supabase (Germany)</td></tr>
       <tr><td data-label="Data">IP address, map area viewed</td><td data-label="Why">Loading the map</td><td data-label="Legal ground">Performance of a contract (Art. 5(2)(c))</td><td data-label="Where it goes">OpenFreeMap</td></tr>
+      <tr><td data-label="Data">Verification token, device and app integrity information (Android)</td><td data-label="Why">Confirming that requests come from the genuine app, preventing abuse</td><td data-label="Legal ground">Legitimate interest (Art. 5(2)(f))</td><td data-label="Where it goes">Google (Play Integrity, Firebase), Supabase (Germany)</td></tr>
+      <tr><td data-label="Data">Verification key and its hash (iOS)</td><td data-label="Why">Confirming that requests come from the genuine app, preventing abuse</td><td data-label="Legal ground">Legitimate interest (Art. 5(2)(f))</td><td data-label="Where it goes">Apple, Supabase (Germany)</td></tr>
+      <tr><td data-label="Data">IP address and token hash, province queried</td><td data-label="Why">Limiting excessive use</td><td data-label="Legal ground">Legitimate interest (Art. 5(2)(f))</td><td data-label="Where it goes">Supabase (Germany)</td></tr>
       <tr><td data-label="Data">Usage events, advertising ID, app instance ID, device information, coarse location (Android)</td><td data-label="Why">Measuring ad effectiveness</td><td data-label="Legal ground">Your explicit consent (on first launch, "Ad measurement")</td><td data-label="Where it goes">Google Firebase</td></tr>
       <tr><td data-label="Data">Advertising ID, IP address, device information</td><td data-label="Why">Personalized ads</td><td data-label="Legal ground">Your explicit consent (Android: on first launch; iOS: tracking permission)</td><td data-label="Where it goes">Google AdMob</td></tr>
       <tr><td data-label="Data">IP address, device information</td><td data-label="Why">Showing non-personalized ads, limiting their frequency, preventing fraud</td><td data-label="Legal ground">Legitimate interest (Art. 5(2)(f)): keeping the app free</td><td data-label="Where it goes">Google AdMob</td></tr>
