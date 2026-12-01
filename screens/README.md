@@ -54,3 +54,24 @@ Yeni görseli 804 px genişliğe küçültüp WebP'ye çevir (her biri ~50 KB), 
    ]
    ```
 3. Sayfayı yenile.
+
+## İngilizce sayfa (`/en/`)
+
+İngilizce sayfa aynı adlı görüntüleri `screens/en/` altından ister: `en/ios-ev.webp`, `en/ios-planlar.webp`, `en/ios-doz-alma.webp`, `en/ios-karsilama.webp`, `en/ios-barkod.webp`, `en/ios-bakim-davet.webp`, `en/ios-bakim-hatirlattim.webp`, `en/ios-saglik-raporu.webp`, `en/ios-rozetler.webp`.
+
+Çekim kuralları aynı, yalnız **arayüz dili İngilizce** (cihaz dili English). Görüntüyü `screens/en/`'e koy, adını `shots.js`'teki İngilizce satıra yaz. Eklenmeyenler uygulamanın İngilizce arayüzünü kodla çizmeye devam eder.
+
+### Durum (1 Aralık 2026)
+
+Mağaza setinin ham İngilizce çekimlerinden (`output/hapsu-screens-ham/v2-set/`) yerleşenler:
+
+| Dosya | Kaynak |
+|---|---|
+| `en/ios-ev.webp` | `kare-01/iphone-en.png` |
+| `en/ios-barkod.webp` | `kare-04/iphone-en-temiz-majezon.png` (TR'deki gibi "Majezon" yamalı kutu) |
+| `en/ios-bakim-davet.webp` | `kare-03/iphone-en-2.png` |
+| `en/ios-bakim-hatirlattim.webp` | `kare-03/iphone-en.png` |
+| `en/ios-saglik-raporu.webp` | `kare-06/iphone-en.png` |
+| `en/ios-rozetler.webp` | Enes'in İngilizce çekimi ("You Restarted", 2026-12-01) |
+
+Hâlâ eksik (İngilizce arayüzle çekilmeli): Planlar listesi (`en/ios-planlar.webp`) ve doz alma ekranı (`en/ios-doz-alma.webp`); ikisi de hero'nun yan telefonları. Karşılama ekranı (`ios-karsilama.webp`) iki dilde de yok.

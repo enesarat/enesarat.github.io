@@ -9,16 +9,26 @@
 <meta property="og:title" content="hapşu — Senden az şey ister.">
 <meta property="og:description" content="İlaç saatini hatırlatan kararlı ortak. Ücretsiz, kayıtsız, aboneliksiz.">
 <meta property="og:image" content="https://enesarat.github.io/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hapşu">
+<meta property="og:url" content="https://enesarat.github.io/">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="canonical" href="https://enesarat.github.io/">
+<link rel="alternate" hreflang="tr" href="https://enesarat.github.io/">
+<link rel="alternate" hreflang="en" href="https://enesarat.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://enesarat.github.io/en/">
 <link rel="icon" href="icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"hapşu","url":"https://enesarat.github.io/","inLanguage":["tr","en"],"operatingSystem":"iOS, iPadOS, Android","applicationCategory":"HealthApplication","description":"Ücretsiz ilaç hatırlatıcı. Kayıt yok, şifre yok, abonelik yok.","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"sameAs":["https://apps.apple.com/tr/app/hapsu-pill-reminder/id6761936573","https://play.google.com/store/apps/details?id=com.arat.hapsu"]}</script>
 <link rel="preload" href="assets/fonts/Manrope-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/img/sky.jpg" as="image" media="(min-width: 760px)">
-<link rel="stylesheet" href="css/site.css?v=14">
-<script defer src="screens/shots.js?v=14"></script>
-<script defer src="js/ui-screens.js?v=14"></script>
-<script defer src="js/ui-alarm.js?v=14"></script>
-<script defer src="js/ui-extra.js?v=14"></script>
-<script defer src="js/site.js?v=14"></script>
+<link rel="stylesheet" href="css/site.css?v=22">
+<script defer src="screens/shots.js?v=22"></script>
+<script defer src="js/ui-screens.js?v=22"></script>
+<script defer src="js/ui-alarm.js?v=22"></script>
+<script defer src="js/ui-extra.js?v=22"></script>
+<script defer src="js/site.js?v=22"></script>
 </head>
 <body>
 <a class="skip" href="#main">İçeriğe geç</a>
@@ -32,7 +42,10 @@
     <a href="#cember">Bakım Çemberi</a>
     <a href="#gizlilik">Gizlilik</a>
   </nav>
-  <a class="nav-cta" href="#indir">Ücretsiz indir</a>
+  <div class="nav-end">
+    <nav class="lang-switch" aria-label="Dil"><a href="./" hreflang="tr" lang="tr" aria-current="page" title="Türkçe" data-lang-switch>TR</a><a href="en/" hreflang="en" lang="en" title="English" data-lang-switch>EN</a></nav>
+    <a class="nav-cta" href="#indir">Ücretsiz indir</a>
+  </div>
 </header>
 
 <main id="main">
@@ -134,11 +147,11 @@
         <li><b>02</b><span>Dozunu seç</span></li>
         <li><b>03</b><span>Gerisini o hatırlasın</span></li>
       </ol>
-      <p class="fine">18.000+ barkodluk katalog cihazında; internet yokken de çalışır. Etiket okumada cihaz içi okuma ya da onayınla Akıllı okuma.</p>
+      <p class="fine">11.000+ barkodluk katalog cihazında; internet yokken de çalışır. Etiket okumada cihaz içi okuma ya da onayınla Akıllı okuma.</p>
     </div>
     <div class="visual">
       <div class="halo halo-sky" aria-hidden="true"></div>
-      <div class="device-slot tilt-l" data-reveal><div class="device" data-kind="iphone" data-finish="black" data-screen="scan" data-shot="screens/ios-barkod.webp?v=14" data-own-island></div></div>
+      <div class="device-slot tilt-l" data-reveal><div class="device" data-kind="iphone" data-finish="black" data-screen="scan" data-shot="screens/ios-barkod.webp?v=22" data-own-island></div></div>
       <div class="glass-chip chip-scan" data-reveal><span class="dot-ok"></span>Barkod tanındı</div>
     </div>
   </div>
@@ -211,7 +224,7 @@
       <div class="tl-dash"><i></i><i></i><i></i></div>
     </div>
     <p class="persist-punch"><em>İnatçıdır.</em></p>
-    <p class="fine fine-night">*iPhone'da Kritik Uyarı izniyle; Canlı Aktivite iOS 17.2 ve sonrasında. Android'de tam ekran alarm izniyle; sessiz moddaki davranış cihaza göre değişir.</p>
+    <p class="fine fine-night">*iPhone'da Kritik Uyarı izniyle; Canlı Aktivite Orta seviyede, iOS 17.2 ve sonrasında. Android'de tam ekran alarm izniyle, telefon kilitliyken ekranı kaplar; sessiz modu aşmaz.</p>
   </div>
 </section>
 
@@ -227,12 +240,12 @@
       <svg class="care-arc" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="arcg" x1="0" x2="1"><stop offset="0" stop-color="#16b4ea"/><stop offset=".5" stop-color="#ff5d8a"/><stop offset="1" stop-color="#2ee0a6"/></linearGradient></defs><path d="M200 300 C330 40 670 40 800 300" fill="none" stroke="url(#arcg)" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/></svg>
       <div class="care-heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-9-8.6C1.6 8 3.6 5 7 5c2 0 3.3 1 4 2.2h2C13.7 6 15 5 17 5c3.4 0 5.4 3 4 6.4C19 15.7 12 20 12 20z" fill="currentColor"/></svg></div>
       <figure class="care-side">
-        <div class="device-slot"><div class="device" data-kind="iphone" data-finish="desert" data-screen="home" data-shot="screens/ios-bakim-davet.webp"></div></div>
-        <figcaption><small>ÇEMBERİ KUR</small>QR kodla ya da kodla, tek dokunuşta.</figcaption>
+        <div class="device-slot"><div class="device" data-kind="iphone" data-finish="desert" data-screen="careinvite" data-shot="screens/ios-bakim-davet.webp"></div></div>
+        <figcaption><small>ÇEMBERİ KUR</small>QR kodla ya da paylaşım koduyla.</figcaption>
       </figure>
       <figure class="care-side">
         <div class="device-slot"><div class="device" data-kind="iphone" data-finish="natural" data-screen="care" data-shot="screens/ios-bakim-hatirlattim.webp"></div></div>
-        <figcaption><small>TAKİPTE KAL</small>Gecikirse haberin olsun, hatırlat.</figcaption>
+        <figcaption><small>TAKİPTE KAL</small>Gecikirse haberin olsun, sen hatırlat.</figcaption>
       </figure>
     </div>
     <p class="fine center">Bakım Çemberi yakınının planını izlemeni sağlar; planı düzenlemez. iPhone ↔ Android arasında çalışır.</p>
@@ -254,7 +267,7 @@
       <div class="tile-copy">
         <p class="kicker"><span>06</span> Senden utanmanı istemez</p>
         <h2 class="kinetic" data-kinetic>Yeniden başlamanın da <em>bir rozeti var.</em></h2>
-        <p class="lede">Seri kırıldı diye kırmızı çarpı yok. Kaçırdığın dozdan sonra devam etmek de sayılır. 30 rozet, hiçbiri ceza değil.</p>
+        <p class="lede">Seri kırıldı diye kırmızı çarpı yok. Kaçırdığın dozdan sonra devam etmek de sayılır. 30'dan fazla rozet, hiçbiri ceza değil.</p>
       </div>
       <div class="tile-visual"><div class="device-slot" data-reveal><div class="device" data-kind="iphone" data-finish="blue" data-screen="badges" data-shot="screens/ios-rozetler.webp"></div></div></div>
     </article>
@@ -299,7 +312,7 @@
         <summary>Şeffaf olalım: küçük yazılar burada <span aria-hidden="true">+</span></summary>
         <div>
           <p>Akıllı okumayı seçersen etiket fotoğrafı onayınla Google Gemini'ye gönderilir. İstersen yalnızca cihaz içinde okuma kullanabilirsin.</p>
-          <p>Bakım Çemberi'nde sunucu rastgele plan kodunu ve doz saatini bilir. hapşu reklam desteklidir; reklam ve ölçüm hizmetlerine sağlık dışı teknik veriler gönderilebilir.</p>
+          <p>Bakım Çemberi'nde canlı takibi açarsan sunucu rastgele plan kodunu, doz saatlerini ve dozun alınıp alınmadığını bilir. iPhone'da Orta ve İleri seviye, rastgele bir ilaç kimliğiyle doz saatini gönderir. hapşu reklam desteklidir; reklam ve ölçüm hizmetlerine sağlık dışı teknik veriler gönderilebilir.</p>
           <a href="https://enesarat.github.io/privacy/" target="_blank" rel="noopener">Gizlilik politikasını oku ↗</a>
         </div>
       </details>
@@ -324,7 +337,8 @@
 <footer class="footer">
   <div class="wrap footer-in">
     <a class="nav-brand" href="#" aria-label="Başa dön"><img src="icon.png" alt="" width="30" height="30"><span>hapşu</span></a>
-    <nav aria-label="Alt menü"><a href="https://enesarat.github.io/privacy/">Gizlilik</a><a href="https://enesarat.github.io/privacy/en/" lang="en">Privacy</a><a href="mailto:artcodens@gmail.com">Merhaba de ↗</a></nav>
+    <nav aria-label="Alt menü"><a href="https://enesarat.github.io/privacy/">Gizlilik</a><a href="mailto:artcodens@gmail.com">Merhaba de ↗</a></nav>
+    <nav class="footer-lang" aria-label="Dil"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><a href="./" hreflang="tr" lang="tr" aria-current="page" data-lang-switch>Türkçe</a><a href="en/" hreflang="en" lang="en" data-lang-switch>English</a></nav>
   </div>
   <div class="wrap footer-bottom">
     <span>İlaç takibi için. Tedavi yerine değil.</span>
@@ -332,6 +346,12 @@
     <span>© <span data-year>2026</span> hapşu</span>
   </div>
 </footer>
+
+<div class="lang-hint" role="region" aria-label="Language" lang="en" data-lang-hint hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>This page is also in English.</span>
+  <a href="en/" hreflang="en">Read in English</a>
+  <button type="button" aria-label="Close" data-lang-hint-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+</div>
 
 <dialog class="film" data-film aria-labelledby="film-title">
   <div class="film-stage">

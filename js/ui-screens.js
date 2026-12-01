@@ -12,9 +12,14 @@
  *   UI.device(type, screen)             → çerçeve + ekran: 'iphone' | 'android' | 'ipad' | 'atab'
  *   UI.state(s, { lift, ring })         → Planlar: ikinci kart öne çıkar, saat alanı çerçevesi çizilir
  *   UI.tap(s, p)                        → Dozlar: ikinci doz kartının "Kullan" düğmesine dokunuş (0–1)
+ *
+ * Dil: <html lang="en"> ise plans / doses / home / intake İngilizce yazılır (terimler app_en.arb'den).
+ * tablet() ve generic() sitede kullanılmadığı için yalnız Türkçe.
  */
 (function () {
   'use strict'
+  const EN = document.documentElement.lang === 'en'
+  const t = (tr, en) => (EN ? en : tr)
   const css = `
   .h-root { position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform-origin: 0 0; overflow: hidden; border-radius: 44px;
     font-family: 'Manrope', sans-serif; color: #1E293B; backface-visibility: hidden; }
@@ -217,24 +222,24 @@
       <svg width="26" height="12" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.6" fill="none" stroke="#1C2431" stroke-width="1"/><rect x="2" y="2" width="16" height="9" rx="2.2"/><rect x="24.6" y="4.2" width="1.8" height="4.6" rx="0.9"/></svg></span></div>`
   const header = (title, brand) => `<div class="h-head"><span class="h-menu">${svg('menu', 24, '#1C2431')}</span><span class="h-title${brand ? ' brand' : ''}">${title}</span><span class="h-av">${svg('person', 21, '#0E3A57')}</span></div>`
   function nav(sel) {
-    const items = [['Ev', 'home', 18], ['Planlar', 'cal', 83], ['Geçmiş', 'history', 232], ['Dozlar', 'meds', 297]]
-    return `<div class="h-nav">${items.map(([t, ic, x]) => {
-      const on = t === sel
-      const icon = t === 'Ev' ? (on ? svg('homeF', 24, '#1E293B') : svg('home', 23, '#64748B')) : svg(ic, 24, on ? '#1E293B' : '#64748B')
-      return `<div class="h-nv${on ? ' sel' : ''}" style="left:${x}px">${icon}<span>${t}</span></div>`
+    const items = [['Ev', 'home', 18, 'Home'], ['Planlar', 'cal', 83, 'Plans'], ['Geçmiş', 'history', 232, 'History'], ['Dozlar', 'meds', 297, 'Doses']]
+    return `<div class="h-nav">${items.map(([k, ic, x, en]) => {
+      const on = k === sel
+      const icon = k === 'Ev' ? (on ? svg('homeF', 24, '#1E293B') : svg('home', 23, '#64748B')) : svg(ic, 24, on ? '#1E293B' : '#64748B')
+      return `<div class="h-nv${on ? ' sel' : ''}" style="left:${x}px">${icon}<span>${t(k, en)}</span></div>`
     }).join('')}</div>
-    <div class="h-fab">${svg('grid', 30, '#FFFFFF')}</div><div class="h-fabl">İşlemler</div>`
+    <div class="h-fab">${svg('grid', 30, '#FFFFFF')}</div><div class="h-fabl">${t('İşlemler', 'Actions')}</div>`
   }
   const root = (inner, os) => { const el = document.createElement('div'); el.className = 'h-root' + (os === 'android' ? ' an' : ''); el.innerHTML = `<div class="h-bg"></div>${inner}`; return el }
 
   // ---------------- Planlar ----------------
   const CHIP = {
-    sabah: { t: 'Sabah', ic: 'sun', c: '#EA7A1C', bg: '#FFF8F1', bd: '#F9C79A' },
-    ogle: { t: 'Öğle', ic: 'sun', c: '#0284C7', bg: '#F7FCFF', bd: '#8FD3F5' },
-    aksam: { t: 'Akşam', ic: 'dusk', c: '#4C2E9E', bg: '#F7F4FF', bd: '#C9BEF3' },
-    gece: { t: 'Gece', ic: 'moon', c: '#312E81', bg: '#F8F8FF', bd: '#B7B4E6' },
-    tok: { t: 'Yemekten Sonra', ic: 'meal', c: '#475569', bg: '#FFFFFF', bd: '#CBD5E1' },
-    ac: { t: 'Yemekten Önce', ic: 'meal', c: '#475569', bg: '#FFFFFF', bd: '#CBD5E1' },
+    sabah: { t: t('Sabah', 'Morning'), ic: 'sun', c: '#EA7A1C', bg: '#FFF8F1', bd: '#F9C79A' },
+    ogle: { t: t('Öğle', 'Noon'), ic: 'sun', c: '#0284C7', bg: '#F7FCFF', bd: '#8FD3F5' },
+    aksam: { t: t('Akşam', 'Evening'), ic: 'dusk', c: '#4C2E9E', bg: '#F7F4FF', bd: '#C9BEF3' },
+    gece: { t: t('Gece', 'Night'), ic: 'moon', c: '#312E81', bg: '#F8F8FF', bd: '#B7B4E6' },
+    tok: { t: t('Yemekten Sonra', 'After meal'), ic: 'meal', c: '#475569', bg: '#FFFFFF', bd: '#CBD5E1' },
+    ac: { t: t('Yemekten Önce', 'Before meal'), ic: 'meal', c: '#475569', bg: '#FFFFFF', bd: '#CBD5E1' },
   }
   const chipH = (k) => { const c = CHIP[k]; return `<span class="h-chip" style="color:${c.c};background:${c.bg};border-color:${c.bd}">${svg(c.ic, 16, c.c)}<span>${c.t}</span></span>` }
   const G = { violet: ['#818CF8', '#7C3AED'], cyan: ['#22D3EE', '#0891B2'], pink: ['#F472B6', '#DB2777'] }
@@ -244,12 +249,12 @@
     const g = G
     const multi = `
       <div class="h-card" style="top:${CARD[0].top}px;height:${CARD[0].h}px">
-        <div class="h-tag">${svg('layers', 15, '#7C3AED')}ÇOKLU PLAN</div>
+        <div class="h-tag">${svg('layers', 15, '#7C3AED')}${t('ÇOKLU PLAN', 'MULTI PLAN')}</div>
         <div class="h-pics"><i style="left:0;background:#DDF3FC">${svg('drop', 16, '#17A9E0')}</i><i style="left:19px;background:#FFF1C9">${svg('caps', 17, '#F59E0B')}</i></div>
-        <div class="h-name low" style="top:52px">sabah vitaminleri</div>
+        <div class="h-name low" style="top:52px">${t('sabah vitaminleri', 'morning vitamins')}</div>
         <div class="h-chips" style="top:94px">${chipH('sabah')}</div>
-        <div class="h-sub" style="left:16px;top:152px;font-size:17px;color:#334155">Haftanın her günü</div>
-        <div class="h-next" style="top:134px">GELECEK DOZ:</div>
+        <div class="h-sub" style="left:16px;top:152px;font-size:17px;color:#334155">${t('Haftanın her günü', 'Every day of the week')}</div>
+        <div class="h-next" style="top:134px">${t('GELECEK DOZ:', 'NEXT DOSE:')}</div>
         <div class="h-time" style="top:146px;background-image:linear-gradient(135deg,${g.violet[0]},${g.violet[1]})">09:00</div>
         <div class="h-track"><div class="h-bar" style="width:54%;background:linear-gradient(90deg,${g.violet[0]},#6D28D9)"></div></div>
       </div>`
@@ -258,20 +263,20 @@
         <div class="h-name" style="top:13px">${name}</div>
         <div class="h-sub" style="top:46px">${sub}</div>
         <div class="h-chips" style="top:72px">${chips.map(chipH).join('')}</div>
-        <div class="h-left" style="top:122px">Kalan doz: ${left}</div>
-        <div class="h-adet" style="top:117px">${svg('meds', 14, '#0891B2')}1 adet</div>
-        <div class="h-next" style="top:102px">GELECEK DOZ:</div>
+        <div class="h-left" style="top:122px">${t('Kalan doz', 'Doses left')}: ${left}</div>
+        <div class="h-adet" style="top:117px">${svg('meds', 14, '#0891B2')}${t('1 adet', '1 pcs')}</div>
+        <div class="h-next" style="top:102px">${t('GELECEK DOZ:', 'NEXT DOSE:')}</div>
         <div class="h-time" style="top:113px;background-image:linear-gradient(135deg,${gr[0]},${gr[1]})">${time}</div>
         <div class="h-track"><div class="h-bar" style="width:${prog}%;background:linear-gradient(90deg,${gr[0]},${gr[1]})"></div></div>
       </div>`
     const el = root(`
       ${statusBar('19:58', os)}
-      ${header('Planlar')}
-      <div class="h-tabs"><div class="h-tab1">Planlarım</div><div class="h-tab2">Bakım Verdiklerim</div></div>
+      ${header(t('Planlar', 'Plans'))}
+      <div class="h-tabs"><div class="h-tab1">${t('Planlarım', 'My Plans')}</div><div class="h-tab2">${t('Bakım Verdiklerim', 'In My Care')}</div></div>
       <div class="h-filt">${svg('tune', 22, '#FFFFFF')}</div>
       ${multi}
-      ${single(1, 'TANSİYON İLACI 5 MG', '30 TABLET', ['aksam', 'tok'], 18, '20:00', g.cyan, 60)}
-      ${single(2, 'KALSİYUM 600 MG', '60 TABLET', ['gece', 'ac'], 40, '22:00', g.pink, 34)}
+      ${single(1, t('TANSİYON İLACI 5 MG', 'BP MED 5 MG'), t('30 TABLET', '30 TABLETS'), ['aksam', 'tok'], 18, '20:00', g.cyan, 60)}
+      ${single(2, t('KALSİYUM 600 MG', 'CALCIUM 600 MG'), t('60 TABLET', '60 TABLETS'), ['gece', 'ac'], 40, '22:00', g.pink, 34)}
       <svg class="h-ring" width="390" height="844" viewBox="0 0 390 844"><rect x="0" y="0" width="10" height="10" rx="16" fill="none" stroke="#177C8B" stroke-width="2.6" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>
       ${nav('Planlar')}`, os)
     return { el, cards: [...el.querySelectorAll('.h-card')], ring: el.querySelector('.h-ring rect') }
@@ -311,27 +316,27 @@
         <div class="nm">${name}</div>
         <div class="sb" style="top:42px">${sub}</div>
         <div class="sb" style="top:64px">${per}</div>
-        <div class="ch">${svg('meal', 15, '#475569')}Yemekten Sonra</div>
+        <div class="ch">${svg('meal', 15, '#475569')}${t('Yemekten Sonra', 'After meal')}</div>
         <div class="tm">${time}</div>
-        <div class="bt ${done ? 'done' : 'go'}">${done ? 'KULLANILDI' : 'Kullan'}</div>
+        <div class="bt ${done ? 'done' : 'go'}">${done ? t('KULLANILDI', 'TAKEN') : t('Kullan', 'Use')}</div>
       </div>`
     const el = root(`
       ${statusBar('14:02', os)}
-      ${header('Dozlar')}
-      <div class="h-kat">Kategori</div>
+      ${header(t('Dozlar', 'Doses'))}
+      <div class="h-kat">${t('Kategori', 'Category')}</div>
       <div class="h-car" style="left:250px;top:204px;width:74px;height:112px;opacity:.55;box-shadow:0 6px 20px -12px rgba(31,38,135,.2)"><div style="position:absolute;left:26px;top:30px">${svg('layers', 22, '#94A3B8')}</div></div>
       <div class="h-car" style="left:318px;top:215px;width:44px;height:90px;opacity:.35"></div>
       <div class="h-rng" style="left:122px;top:176px;width:146px;height:166px;border:1.5px solid rgba(34,195,238,.35)"></div>
       <div class="h-rng" style="left:128px;top:183px;width:134px;height:152px;border:2.5px solid #7FD7F4;border-radius:30px"></div>
       <div class="h-car" style="left:138px;top:194px;width:114px;height:131px;box-shadow:0 0 0 2px #B9E9FA, 0 14px 30px -14px rgba(22,180,234,.5)">
         <div class="h-kic">${svg('shuffle', 22, '#1AA7E6')}</div>
-        <div class="h-kt">Kategori için<br>kaydır</div>
+        <div class="h-kt">${t('Kategori için<br>kaydır', 'Slide for<br>category')}</div>
         <div class="h-ka">› › ›</div>
       </div>
-      <div class="h-all">Tüm dozlar gösteriliyor</div>
-      ${card(406, svg('drop', 24, '#22C3EE'), 'D VİTAMİNİ 1000 IU', 'DAMLA', 'Öğün başına 1 doz', tapIdx === 0 ? '14:00' : '09:00', tapIdx !== 0)}
-      ${card(560, svg('caps', 26, '#22C3EE'), 'B12 VİTAMİNİ', '30 TABLET', 'Öğün başına 1 doz', tapIdx === 0 ? '18:00' : '14:00', false)}
-      ${card(714, svg('caps', 26, '#22C3EE'), 'DEMİR 100 MG', '30 TABLET', 'Öğün başına 1 doz', '20:00', false)}
+      <div class="h-all">${t('Tüm dozlar gösteriliyor', 'Showing all doses')}</div>
+      ${card(406, svg('drop', 24, '#22C3EE'), t('D VİTAMİNİ 1000 IU', 'VITAMIN D 1000 IU'), t('DAMLA', 'DROPS'), t('Öğün başına 1 doz', '1 dose per meal'), tapIdx === 0 ? '14:00' : '09:00', tapIdx !== 0)}
+      ${card(560, svg('caps', 26, '#22C3EE'), t('B12 VİTAMİNİ', 'VITAMIN B12'), t('30 TABLET', '30 TABLETS'), t('Öğün başına 1 doz', '1 dose per meal'), tapIdx === 0 ? '18:00' : '14:00', false)}
+      ${card(714, svg('caps', 26, '#22C3EE'), t('DEMİR 100 MG', 'IRON 100 MG'), t('30 TABLET', '30 TABLETS'), t('Öğün başına 1 doz', '1 dose per meal'), '20:00', false)}
       ${nav('Dozlar')}`, os)
     const bt = el.querySelectorAll('.h-dose .bt')[tapIdx]
     const ripple = document.createElement('i'); ripple.className = 'h-rip'; bt.parentElement.appendChild(ripple)
@@ -349,27 +354,27 @@
     const el = root(`
       ${statusBar('09:12', os)}
       ${header('hapşu', true)}
-      <div class="h-hi">Merhaba, ${name || 'Kemal'}!</div>
-      <div class="h-hs">Bugüne ait planın.</div>
+      <div class="h-hi">${t('Merhaba', 'Hello')}, ${name || 'Kemal'}!</div>
+      <div class="h-hs">${t('Bugüne ait planın.', 'Today’s plan.')}</div>
       <svg style="position:absolute;left:115px;top:210px" width="160" height="160" viewBox="0 0 160 160">
         <circle cx="80" cy="80" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="13"/>
         <circle cx="80" cy="80" r="${r}" fill="none" stroke="#10B981" stroke-width="13" stroke-linecap="round" stroke-dasharray="${(C * p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 80 80)"/>
       </svg>
       <div class="h-pc">67%</div>
-      <div class="h-ip">2/3 İşlem</div>
-      <div class="h-bl">BUGÜNKÜ İŞLEMLER</div>
-      ${stat(11, '#10B981', 2, 'check', 'KULLANILDI', '67%', '#10B981')}
-      ${stat(137, '#F97316', 0, 'skip', 'PAS GEÇİLDİ', '0%', '#F97316')}
-      ${stat(263, '#EF4444', 0, 'x', 'KAÇIRILDI', '0%', '#EF4444')}
+      <div class="h-ip">${t('2/3 İşlem', '2/3 Actions')}</div>
+      <div class="h-bl">${t('BUGÜNKÜ İŞLEMLER', 'TODAY’S ACTIONS')}</div>
+      ${stat(11, '#10B981', 2, 'check', t('KULLANILDI', 'TAKEN'), '67%', '#10B981')}
+      ${stat(137, '#F97316', 0, 'skip', t('PAS GEÇİLDİ', 'SKIPPED'), '0%', '#F97316')}
+      ${stat(263, '#EF4444', 0, 'x', t('KAÇIRILDI', 'MISSED'), '0%', '#EF4444')}
       <div class="h-dots"><i></i><i></i><i></i></div>
-      <div class="h-wk"><div class="t">Haftalık İlerleme</div><div class="n">16<small>/ 21 doz</small></div>
-        <div class="ba">${svg('medal', 15, '#FDE68A')}Başarılarım</div>
+      <div class="h-wk"><div class="t">${t('Haftalık İlerleme', 'Weekly Progress')}</div><div class="n">16<small>/ 21 ${t('doz', 'doses')}</small></div>
+        <div class="ba">${svg('medal', 15, '#FDE68A')}${t('Başarılarım', 'My Achievements')}</div>
         <svg class="ch" width="356" height="62" viewBox="0 0 356 62">
           <path d="M18 22H338M18 36H338" stroke="#E5E7EB" stroke-dasharray="4 5"/>
           <path d="M${pts.map((q) => q.join(' ')).join('L')}" fill="none" stroke="#6366F1" stroke-width="2.6" stroke-linejoin="round"/>
           ${pts.map((q, i) => `<circle cx="${q[0]}" cy="${q[1]}" r="${i === 6 ? 7 : 5.5}" fill="${i === 6 ? '#6366F1' : '#fff'}" stroke="#6366F1" stroke-width="2.4"/>`).join('')}
         </svg>
-        <div class="dy"><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span><span>Pzt</span><span>Sal</span><span>Çar</span></div></div>
+        <div class="dy">${(EN ? ['Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed'] : ['Per', 'Cum', 'Cmt', 'Paz', 'Pzt', 'Sal', 'Çar']).map((d) => `<span>${d}</span>`).join('')}</div></div>
       ${nav('Ev')}`, os)
     return { el }
   }
@@ -390,7 +395,7 @@
     s.bt.style.fontSize = e > 0.5 ? '15px' : '16px'
     s.bt.style.fontWeight = e > 0.5 ? '700' : '600'
     s.bt.style.letterSpacing = e > 0.5 ? '.6px' : '0'
-    s.bt.textContent = e > 0.5 ? 'KULLANILDI' : 'Kullan'
+    s.bt.textContent = e > 0.5 ? t('KULLANILDI', 'TAKEN') : t('Kullan', 'Use')
     s.bt.style.opacity = (1 - 0.5 * Math.sin(Math.PI * e)).toFixed(3)
     const r = Math.min(1, Math.max(0, (p - 0.2) / 0.6))
     s.ripple.style.opacity = (0.5 * Math.sin(Math.PI * r)).toFixed(3)
@@ -419,7 +424,7 @@
       ${sb}
       <div class="di-x"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="#374151" stroke-width="2.2" stroke-linecap="round"/></svg></div>
       <div class="di-info"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#3B82F6" stroke-width="1.8"/><path d="M12 11v6M12 7.5v.2" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/></svg>
-        Planlanan saatten itibaren 1 saat içinde manuel kullanım yapabilirsiniz. Kullanılmayan doz 1 saat sonrasında kaçırılmış sayılır.</div>
+        ${t('Planlanan saatten itibaren 1 saat içinde manuel kullanım yapabilirsiniz. Kullanılmayan doz 1 saat sonrasında kaçırılmış sayılır.', 'You can mark it taken within 1 hour of the scheduled time. A dose not taken within 1 hour counts as missed.')}</div>
       <div class="di-ic">
         <i class="h1" style="inset:0;background:radial-gradient(circle,rgba(250,214,150,.2) 55%,rgba(247,200,120,.55) 80%,rgba(247,200,120,.15) 100%)"></i>
         <i class="h2" style="inset:18px;background:rgba(255,248,236,.55);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8)"></i>
@@ -428,17 +433,17 @@
         <i class="g2" style="inset:18px;opacity:0;background:rgba(220,245,236,.55);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)"></i>
         <i class="d2" style="inset:33px;opacity:0;background:linear-gradient(160deg,#17B57F,#0B8F62);box-shadow:0 8px 20px -8px rgba(11,143,98,.55);display:grid;place-items:center">${check}</i>
       </div>
-      <div class="di-name">${o.name || 'TANSİYON İLACI 5 MG'}</div>
-      <div class="di-sub">${o.sub || '28 TABLET'}</div>
-      <div class="di-chip" style="left:88px;top:508px;width:214px;height:30px;border-radius:15px;font-weight:500;font-size:12.5px;letter-spacing:1.4px;color:#374151">AĞIZDAN KAPSÜL (TABLET)</div>
+      <div class="di-name">${o.name || t('TANSİYON İLACI 5 MG', 'BP MED 5 MG')}</div>
+      <div class="di-sub">${o.sub || t('28 TABLET', '28 TABLETS')}</div>
+      <div class="di-chip" style="left:88px;top:508px;width:214px;height:30px;border-radius:15px;font-weight:500;font-size:12.5px;letter-spacing:1.4px;color:#374151">${t('AĞIZDAN KAPSÜL (TABLET)', 'ORAL CAPSULE (TABLET)')}</div>
       <div class="di-time" style="top:548px">${o.dose || '14:00'}</div>
-      <div class="di-chip" style="left:128px;top:612px;width:134px;height:50px;font-weight:500;font-size:18px;color:#1F2937"><i style="width:26px;height:26px;border-radius:13px;background:#FDF1D6;display:grid;place-items:center">${svg('tube', 15, '#F5B72E')}</i>1 ADET</div>
-      <div class="di-chip d-meal" style="left:86px;top:676px;width:218px;height:50px;font-weight:500;font-size:18px;color:#1F2937">${svg('meal', 19, '#F97316')}YEMEKTEN ÖNCE</div>
-      <div class="di-snack">Sonraki doz: ${o.next || '22:00'}</div>
-      <div class="di-btn b-atla" style="left:13px;width:88px;color:#374151">${svg('x', 22, '#374151')}ATLA</div>
-      <div class="di-btn b-ert" style="left:111px;width:90px;color:#EA580C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="13" r="7.5"/><path d="M9.5 10.5h5l-5 5h5M4 5l3-2.5M20 5l-3-2.5"/></svg>ERTELE</div>
+      <div class="di-chip" style="left:128px;top:612px;width:134px;height:50px;font-weight:500;font-size:18px;color:#1F2937"><i style="width:26px;height:26px;border-radius:13px;background:#FDF1D6;display:grid;place-items:center">${svg('tube', 15, '#F5B72E')}</i>${t('1 ADET', '1 PCS')}</div>
+      <div class="di-chip d-meal" style="left:86px;top:676px;width:218px;height:50px;font-weight:500;font-size:18px;color:#1F2937">${svg('meal', 19, '#F97316')}${t('YEMEKTEN ÖNCE', 'BEFORE MEAL')}</div>
+      <div class="di-snack">${t('Sonraki doz', 'Next dose')}: ${o.next || '22:00'}</div>
+      <div class="di-btn b-atla" style="left:13px;width:88px;color:#374151">${svg('x', 22, '#374151')}${t('ATLA', 'SKIP')}</div>
+      <div class="di-btn b-ert" style="left:111px;width:90px;color:#EA580C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="13" r="7.5"/><path d="M9.5 10.5h5l-5 5h5M4 5l3-2.5M20 5l-3-2.5"/></svg>${t('ERTELE', 'SNOOZE')}</div>
       <div class="di-use"><div class="n"></div><div class="g"></div>
-        <div class="lb"><span class="ck">${svg('check', 16, '#FFFFFF')}</span><span class="tx">KULLAN</span></div>
+        <div class="lb"><span class="ck">${svg('check', 16, '#FFFFFF')}</span><span class="tx">${t('KULLAN', 'USE')}</span></div>
         <svg class="sp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="36 60"/></svg></div>`
     const q = (c) => el.querySelector(c)
     return { el, intake: true, use: q('.di-use'), g: q('.di-use .g'), lb: q('.di-use .lb'), ck: q('.di-use .ck'), tx: q('.di-use .tx'), spin: q('.di-use .sp'),

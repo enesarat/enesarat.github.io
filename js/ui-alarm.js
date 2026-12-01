@@ -10,13 +10,17 @@
  */
 (function () {
   'use strict'
+  // dil: <html lang="en"> ise İngilizce; ROOT: /en/ gibi alt sayfalarda varlık yolunun öneki (<html data-root="../">)
+  const EN = document.documentElement.lang === 'en'
+  const ROOT = document.documentElement.dataset.root || ''
+  const t = (tr, en) => (EN ? en : tr)
   const css = `
   .i2 { position: absolute; left: 0; top: 0; width: 390px; height: 844px; overflow: hidden; font-family: 'Manrope', sans-serif; color: #fff; }
   .i2-wall { position: absolute; inset: 0; background: radial-gradient(130% 70% at 20% 10%, #3B5B8C 0%, #1E3157 40%, #0B1428 100%); }
   .i2-wall2 { position: absolute; inset: 0; background: radial-gradient(80% 50% at 85% 90%, rgba(19,182,236,.35), rgba(19,182,236,0) 70%); }
   .i2-date { position: absolute; left: 0; right: 0; top: 74px; text-align: center; font-weight: 600; font-size: 20px; color: rgba(255,255,255,.85); }
   .i2-clock { position: absolute; left: 0; right: 0; top: 98px; text-align: center; font-family: -apple-system, 'SF Pro Display', 'Manrope', sans-serif; font-weight: 600; font-size: 104px; letter-spacing: -0.03em; line-height: 1; color: rgba(255,255,255,.95); }
-  .i2-island { position: absolute; left: 50%; top: 11px; height: 37px; border-radius: 19px; background: #000; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; padding: 0 14px; overflow: hidden; }
+  .i2-island { position: absolute; left: 50%; top: 11px; height: 37px; border-radius: 19px; background: #000; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-sizing: border-box; padding: 0 14px; overflow: hidden; }
   .i2-island .il { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 15px; color: #fff; white-space: nowrap; }
   .i2-island .ir { font-weight: 700; font-size: 14px; color: #FF453A; white-space: nowrap; }
   .i2-note { position: absolute; left: 10px; right: 10px; top: 268px; height: 86px; border-radius: 24px; background: rgba(28,32,44,.62); backdrop-filter: blur(16px);
@@ -79,20 +83,20 @@
   function iosLock() {
     const el = mk('i2', `
       <div class="i2-wall"></div><div class="i2-wall2"></div>
-      <div class="i2-date">Cuma, 3 Ekim</div><div class="i2-clock">03:00</div>
-      <div class="i2-note"><img src="assets/img/app-icon.png" alt=""><div class="nt">İlaç Vakti</div><div class="nn">şimdi</div>
-        <div class="nb">Tansiyon ilacı 5 mg · 1 adet</div><div class="nk">${SPK('#FF6B60', 13)}KRİTİK UYARI</div></div>
+      <div class="i2-date">${t('Cuma, 3 Ekim', 'Friday, October 3')}</div><div class="i2-clock">03:00</div>
+      <div class="i2-note"><img src="${ROOT}assets/img/app-icon.png" alt=""><div class="nt">${t('İlaç Vakti', 'Dose Time')}</div><div class="nn">${t('şimdi', 'now')}</div>
+        <div class="nb">${t('Tansiyon ilacı 5 mg · 1 adet', 'BP med 5 mg · 1 tablet')}</div><div class="nk">${SPK('#FF6B60', 13)}${t('KRİTİK UYARI', 'CRITICAL ALERT')}</div></div>
       <div class="la" style="left:14px;top:600px">
-        <div class="la-ic">${PILLS('#0A84FF', 18)}</div><div class="la-k">HAPŞU</div><div class="la-t">İlaç Vakti</div>
+        <div class="la-ic">${PILLS('#0A84FF', 18)}</div><div class="la-k">HAPŞU</div><div class="la-t">${t('İlaç Vakti', 'Dose Time')}</div>
         <div class="la-tm"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#333" stroke-width="2.5"/>
           <circle class="arc" cx="24" cy="24" r="21" fill="none" stroke="#0A84FF" stroke-width="2.5" stroke-linecap="round" transform="rotate(-90 24 24)" stroke-dasharray="131.95" stroke-dashoffset="0"/></svg><b class="cd">60:00</b></div>
-        <div class="la-n">TANSİYON İLACI 5 MG</div>
-        <div class="la-s"><span class="o">Aç karnına</span><span class="d">·</span><span class="g">Ağızdan Kapsül</span></div>
-        <div class="la-b" style="left:14px;width:84px;background:#262626;color:#B3B3B3">Atla</div>
-        <div class="la-b" style="left:106px;width:84px;background:rgb(235,89,18)">Ertele</div>
-        <div class="la-b" style="left:198px;width:150px;background:rgb(15,166,102)">Kullan</div>
+        <div class="la-n">${t('TANSİYON İLACI 5 MG', 'BLOOD PRESSURE MED 5 MG')}</div>
+        <div class="la-s"><span class="o">${t('Aç karnına', 'Before meal')}</span><span class="d">·</span><span class="g">${t('Ağızdan Kapsül', 'Oral Capsule')}</span></div>
+        <div class="la-b" style="left:14px;width:84px;background:#262626;color:#B3B3B3">${t('Atla', 'Skip')}</div>
+        <div class="la-b" style="left:106px;width:84px;background:rgb(235,89,18)">${t('Ertele', 'Snooze')}</div>
+        <div class="la-b" style="left:198px;width:150px;background:rgb(15,166,102)">${t('Kullan', 'Take')}</div>
       </div>
-      <div class="i2-island"><span class="il">${BELL_OFF('#FF453A', 17)}<span class="ilt">Sessiz</span></span><span class="ir">AÇIK</span></div>`)
+      <div class="i2-island"><span class="il">${BELL_OFF('#FF453A', 17)}<span class="ilt">${t('Sessiz', 'Silent')}</span></span><span class="ir">${t('AÇIK', 'ON')}</span></div>`)
     const q = (c) => el.querySelector(c)
     return { el, island: q('.i2-island'), ilt: q('.ilt'), ir: q('.ir'), note: q('.i2-note'), la: q('.la'), arc: q('.arc'), cd: q('.cd'), clock: q('.i2-clock') }
   }
@@ -103,11 +107,11 @@
       <div class="a2-sb"><span>03:00</span><span style="display:flex;gap:6px;align-items:center"><svg width="15" height="12" viewBox="0 0 16 12" fill="#fff"><path d="M8 11.5 0.6 3.4a10.6 10.6 0 0 1 14.8 0z"/></svg><svg width="9" height="15" viewBox="0 0 9 15" fill="#fff"><rect x="2.5" y="0" width="4" height="2" rx=".6"/><rect x="0" y="1.5" width="9" height="13.5" rx="1.8"/></svg></span></div>
       <div class="a2-time">03:00</div>
       <div class="a2-meal"><svg width="48" height="48" viewBox="0 0 24 24" fill="rgba(255,255,255,.8)"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg></div>
-      <div class="a2-mt">Aç karnına</div>
-      <div class="a2-lab"><span>Tansiyon ilacı 5 mg</span></div>
-      <div class="a2-sw">Kaydır<br><svg width="20" height="14" viewBox="0 0 24 16"><path d="M5 4l7 7 7-7" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="a2-sl"><div class="sl"><svg width="28" height="28" viewBox="0 0 24 24" fill="#FB923C"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7z"/></svg>Ertele</div>
-        <div class="sr">Kullan<svg width="28" height="28" viewBox="0 0 24 24" fill="#4ADE80"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 15-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8z"/></svg></div></div>
+      <div class="a2-mt">${t('Aç karnına', 'Before meal')}</div>
+      <div class="a2-lab"><span>${t('Tansiyon ilacı 5 mg', 'BP med 5 mg')}</span></div>
+      <div class="a2-sw">${t('Kaydır', 'Slide')}<br><svg width="20" height="14" viewBox="0 0 24 16"><path d="M5 4l7 7 7-7" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="a2-sl"><div class="sl"><svg width="28" height="28" viewBox="0 0 24 24" fill="#FB923C"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7z"/></svg>${t('Ertele', 'Snooze')}</div>
+        <div class="sr">${t('Kullan', 'Use')}<svg width="28" height="28" viewBox="0 0 24 24" fill="#4ADE80"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 15-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8z"/></svg></div></div>
       <div class="a2-th"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="rgba(0,0,0,.6)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="a2-done" style="position:absolute;inset:0;background:rgba(16,166,102,.0)"></div>`)
     const q = (c) => el.querySelector(c)

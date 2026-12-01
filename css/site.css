@@ -212,7 +212,7 @@ body.scrolled:not(.night-on) .nav-cta { background: var(--ink); color: #fff; }
 .device[data-kind='android'] .ph-island { width: 3.9em; height: 3.9em; top: 4.6em; border-radius: 50%;
   background: radial-gradient(circle at 40% 36%, #4a5d7a 0 14%, #121822 40%, #040506 66%); box-shadow: 0 0 0 .45em #000; }
 .device[data-kind='android'] .ph-island::after { display: none; }
-.device[data-screen='ioslock'] .ph-island, .device[data-screen='androidalarm'] .ph-island, .device[data-own-island] .ph-island { display: none; }
+.device[data-screen='ioslock'] .ph-island, .device[data-screen='androidalarm'] .ph-island, .device[data-own-island][data-has-shot] .ph-island { display: none; }
 .dv-glare { position: absolute; inset: 1.85em; z-index: 7; border-radius: calc(var(--r) - 2.9em); pointer-events: none; transform: translateZ(.16em);
   background: linear-gradient(115deg, rgba(255,255,255,.17) 0%, rgba(255,255,255,.05) 22%, transparent 36%, transparent 80%, rgba(255,255,255,.05) 100%);
   box-shadow: inset 0 0 0 .18em rgba(255,255,255,.06); }
@@ -478,8 +478,11 @@ details a { font-weight: 700; color: var(--sky); }
 .hero h1 em, h2 em, .persist-punch em { padding: .14em .16em; margin-inline: -.16em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .closing-lede { margin: 20px 0 0; font-size: 19px; font-weight: 600; text-shadow: 0 1px 12px rgba(6,50,130,.3); }
 .stores { display: flex; justify-content: center; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
-.stores a { display: block; border-radius: 12px; transition: transform .3s var(--spring); filter: drop-shadow(0 12px 20px rgba(4,30,70,.35)); }
-.stores a:hover { transform: translateY(-3px); }
+/* Gölge filter: drop-shadow yerine box-shadow: filtreli öğe hover'da transform alınca Safari onu ayrı katmana alıp
+   gölgenin bulanık kısmını katman sınırında kesiyordu; rozetlerin altında açık renkli bir dikdörtgen beliriyordu. */
+.stores a { display: block; border-radius: 12px; box-shadow: 0 12px 20px -4px rgba(4,30,70,.35); transition: transform .3s var(--spring), box-shadow .3s; will-change: transform; }
+.stores a + a { border-radius: 7px; }   /* Google Play rozetinin köşesi daha keskin */
+.stores a:hover { transform: translateY(-3px); box-shadow: 0 16px 24px -4px rgba(4,30,70,.4); }
 .stores img { height: 52px; width: auto; }
 .closing-meta { margin: 28px 0 0; font-size: 13.5px; line-height: 1.7; font-weight: 600; opacity: .92; text-shadow: 0 1px 10px rgba(6,50,130,.35); }
 
@@ -650,4 +653,51 @@ details a { font-weight: 700; color: var(--sky); }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
   html { scroll-behavior: auto; }
   .marquee-track { animation: none; }
+}
+
+/* =================================================================== DİL (TR · EN)
+   Gezinmede cam bölmeli seçici; altbilgide dil bağlantıları; tarayıcı dili farklıysa alttan çıkan öneri balonu. */
+.nav-end { display: flex; align-items: center; gap: 8px; }
+.lang-switch { display: inline-flex; align-items: center; height: 44px; padding: 4px; border-radius: 15px;
+  background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.4);
+  font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .1em; transition: background .4s, box-shadow .4s; }
+.lang-switch a { display: grid; place-items: center; min-width: 40px; height: 100%; padding: 0 9px; border-radius: 11px; opacity: .8; transition: opacity .2s, background .3s, color .3s, box-shadow .3s; }
+.lang-switch a:hover { opacity: 1; }
+.lang-switch a[aria-current] { opacity: 1; background: rgba(255,255,255,.94); color: var(--ink); box-shadow: 0 4px 12px -6px rgba(6,40,90,.55); }
+body.scrolled:not(.night-on) .lang-switch { background: rgba(11,31,46,.05); box-shadow: inset 0 0 0 1px rgba(11,31,46,.1); }
+body.scrolled:not(.night-on) .lang-switch a[aria-current] { background: #fff; }
+
+.footer-lang { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.footer-lang svg { width: 15px; height: 15px; margin-right: 6px; opacity: .7; }
+.footer-lang a { padding: 6px 9px; border-radius: 9px; opacity: .7; transition: opacity .2s, background .2s; }
+.footer-lang a:hover { opacity: 1; }
+.footer-lang a[aria-current] { opacity: 1; background: rgba(255,255,255,.1); color: #fff; }
+
+.lang-hint { position: fixed; z-index: 60; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); translate: -50% 28px; opacity: 0;
+  display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100% - 24px); padding: 7px 7px 7px 16px; border-radius: 19px;
+  background: linear-gradient(120deg, rgba(255,255,255,.88), rgba(255,255,255,.72)); border: 1px solid rgba(255,255,255,.9);
+  box-shadow: inset 0 1px 0 #fff, 0 18px 44px -16px rgba(6,40,90,.5);
+  backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.3; transition: opacity .5s var(--ease), translate .7s var(--spring); }
+.lang-hint[hidden] { display: none; }
+.lang-hint.on { opacity: 1; translate: -50% 0; }
+.lang-hint svg { width: 18px; height: 18px; flex: none; color: var(--sky); }
+.lang-hint a { flex: none; height: 38px; display: inline-flex; align-items: center; padding: 0 15px; border-radius: 13px; background: var(--ink); color: #fff; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.lang-hint button { flex: none; width: 34px; height: 34px; border: 0; border-radius: 11px; background: transparent; display: grid; place-items: center; color: var(--muted); }
+.lang-hint button:hover { background: rgba(11,31,46,.06); }
+.lang-hint button svg { width: 14px; height: 14px; color: currentColor; }
+
+@media (max-width: 759px) {
+  .lang-switch { height: 40px; }
+  .nav-end { gap: 6px; }
+}
+/* dar telefonda yalnız diğer dil görünür: tek dokunuşluk küçük cam düğme */
+/* İngilizce güven şeridi Türkçeden uzun: ifadeler bölünmez, dar ekranda biraz sıkılaşır */
+.proof span { white-space: nowrap; }
+@media (max-width: 480px) {
+  .proof { font-size: 11.5px; gap: 6px; padding-right: 12px; letter-spacing: -.01em; }
+  .lang-switch a[aria-current] { display: none; }
+  .lang-switch a { min-width: 34px; padding: 0 6px; }
+  .lang-hint { font-size: 13px; padding-left: 12px; gap: 8px; }
+  .lang-hint > svg { display: none; }
 }

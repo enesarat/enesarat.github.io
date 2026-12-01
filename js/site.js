@@ -3,17 +3,22 @@
  *  - Telefon çerçevelerini kurar; data-shot görüntüsü varsa onu, yoksa uygulama ekranının HTML kopyasını gösterir.
  *  - Başlıkları kelime kelime belirtir, bölümleri kaydırmayla açar, kahramanda derinlik (parallax) verir.
  *  - Kritik Alarm hikâyesini kaydırma ilerlemesine bağlar (4 adım), seviye seçiciyi, film karuselini ve oynatıcıyı yönetir.
+ *  - Dil: <html lang="tr|en">. İngilizce sayfa /en/ altında; <html data-root="../"> varlık yollarına önek verir.
+ *    Dil seçimi localStorage'a yazılır; tarayıcı dili sayfanın dilinden farklıysa küçük bir öneri balonu çıkar (yönlendirme yok).
  */
 (() => {
   'use strict'
   document.documentElement.classList.remove('no-js')
+  const EN = document.documentElement.lang === 'en'
+  const ROOT = document.documentElement.dataset.root || ''
+  const t = (tr, en) => (EN ? en : tr)
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const $ = (s, r = document) => r.querySelector(s)
   const $$ = (s, r = document) => [...r.querySelectorAll(s)]
 
   /* ---------------- telefonlar ---------------- */
   const SCREENS = {
-    home: () => UI.home('ios', 'Ayşe'),
+    home: () => UI.home('ios', t('Ayşe', 'Maya')),
     plans: () => UI.plans('ios'),
     doses: () => UI.doses('ios'),
     intake: () => UI.intake('ios', { time: '20:00', dose: '20:00', next: '08:00' }),
@@ -24,6 +29,7 @@
     care: () => UIX.care(),
     report: () => UIX.report(),
     badges: () => UIX.badges(),
+    careinvite: () => UIX.careInvite(),
   }
   const SHOTS = new Set(window.HAPSU_SHOTS || [])
   const mounted = new Map()   // device -> ekran nesnesi (canlı animasyonlar için)
@@ -59,19 +65,32 @@
         mounted.set(dev, s)
       } catch (err) { console.warn('ekran kurulamadı', dev.dataset.screen, err) }
     }
-    dev.setAttribute('aria-label', LABELS[dev.dataset.screen] || 'hapşu uygulama ekranı')
-    // gerçek ekran görüntüsü varsa yer tutucunun yerine geçer
+    dev.setAttribute('aria-label', LABELS[dev.dataset.screen] || t('hapşu uygulama ekranı', 'hapşu app screen'))
+    // gerçek ekran görüntüsü varsa yer tutucunun yerine geçer (İngilizce sayfa screens/en/ altındakileri ister)
     const shot = dev.dataset.shot
     if (shot && SHOTS.has(shot.replace(/^screens\//, '').replace(/\?.*$/, ''))) {
+      dev.setAttribute('data-has-shot', '')
       const img = new Image()
       img.decoding = 'async'
       img.className = 'shot'
       img.alt = ''
       img.onload = () => { screen.replaceChildren(img); dev.setAttribute('data-shot-loaded', '') }
-      img.src = shot
+      img.src = ROOT + shot
     }
   }
-  const LABELS = {
+  const LABELS = EN ? {
+    home: 'hapşu home screen: today’s doses and weekly progress',
+    plans: 'hapşu plans screen',
+    intake: 'hapşu dose screen: Skip, Snooze, Use',
+    ioslock: 'iPhone Lock Screen with a hapşu Critical Alert and a Live Activity card',
+    androidalarm: 'Full-screen hapşu alarm on Android: slide to Snooze or Use',
+    welcome: 'hapşu welcome screen: no sign-up, no password, no subscription',
+    scan: 'hapşu barcode scanning screen',
+    care: 'hapşu Care Circle screen',
+    careinvite: 'hapşu Care Circle invite with a QR code',
+    report: 'hapşu PDF health report',
+    badges: 'hapşu achievements screen: You Restarted badge',
+  } : {
     home: 'hapşu ana ekranı: bugünkü dozlar ve haftalık ilerleme',
     plans: 'hapşu planlar ekranı',
     intake: 'hapşu doz alma ekranı: Atla, Ertele, Kullan',
@@ -80,6 +99,7 @@
     welcome: 'hapşu karşılama ekranı: kayıt, şifre ve abonelik yok',
     scan: 'hapşu barkod okuma ekranı',
     care: 'hapşu Bakım Çemberi ekranı',
+    careinvite: 'hapşu Bakım Çemberi daveti: QR kod',
     report: 'hapşu PDF sağlık raporu',
     badges: 'hapşu başarılar ekranı: Yeniden Başladın rozeti',
   }
@@ -142,8 +162,8 @@
   function setNote(critical) {
     if (!lock) return
     const n = lock.note
-    n.querySelector('.nt').textContent = critical ? 'İlaç Vakti' : 'Hatırlatıcı'
-    n.querySelector('.nb').textContent = critical ? 'Tansiyon ilacı 5 mg · 1 adet' : 'İlaç zamanı'
+    n.querySelector('.nt').textContent = critical ? t('İlaç Vakti', 'Dose Time') : t('Hatırlatıcı', 'Reminder')
+    n.querySelector('.nb').textContent = critical ? t('Tansiyon ilacı 5 mg · 1 adet', 'BP med 5 mg · 1 tablet') : t('İlaç zamanı', 'Time for your medicine')
     n.style.background = critical ? '' : 'rgba(28,32,44,.42)'
   }
   function startCountdown() {
@@ -175,10 +195,15 @@
   }
 
   /* ---------------- seviye seçici ---------------- */
-  const LEVELS = [
+  // Seviye adları uygulamadan (app_tr.arb / app_en.arb); açıklamalar bilgi-bankasi/urun-gercekleri.md ile uyumlu.
+  const LEVELS = EN ? [
+    { c: '#2DD4BF', ios: ['Mild Alert', 'Sends a standard notification. Gently reminds you of your dose time without disturbing you.'], android: ['Mild notification', 'Gentle notifications that remind you without getting in your way.'] },
+    { c: '#F59E0B', ios: ['Live Warning', 'Starts a 1-hour Live Activity on your Lock Screen.'], android: ['Strong warning', 'The notification stays until you respond and rings again every minute, for up to an hour.'] },
+    { c: '#DC2626', ios: ['Critical Alarm', 'Sends repeated Critical Alerts for about 10 minutes.'], android: ['Alarm screen', 'When your phone is locked, a full-screen alarm rings until you dismiss it.'] },
+  ] : [
     { c: '#2DD4BF', ios: ['Hafif Bildirim', 'Standart bir bildirim gönderir. Sizi rahatsız etmeden doz saatinizi hatırlatır.'], android: ['Hafif bildirim', 'Hafif bildirimler ile rahatsız etmez, sadece hatırlatır.'] },
-    { c: '#F59E0B', ios: ['Canlı Uyarı', 'Kilit ekranında 1 saatlik Canlı Aktivite başlatır.'], android: ['Güçlü uyarı', 'Kilit ekranında tam ekran arama gibi bildirim gelir.'] },
-    { c: '#DC2626', ios: ['Kritik Alarm', 'Yaklaşık 10 dakika boyunca aralıklı Kritik Uyarı gönderir.'], android: ['Zorla uyandırır', 'Sen yanıtlayana kadar arka arkaya çalmaya devam eder.'] },
+    { c: '#F59E0B', ios: ['Canlı Uyarı', 'Kilit ekranında 1 saatlik Canlı Aktivite başlatır.'], android: ['Güçlü uyarı', 'Bildirim sen yanıtlayana kadar kaybolmaz; bir saate kadar dakikada bir yeniden çalar.'] },
+    { c: '#DC2626', ios: ['Kritik Alarm', 'Yaklaşık 10 dakika boyunca aralıklı Kritik Uyarı gönderir.'], android: ['Alarm ekranı', 'Telefon kilitliyken tam ekran alarm, sen kapatana kadar çalar.'] },
   ]
   const card = $('[data-levels]')
   let os = 'ios', level = 2
@@ -202,14 +227,14 @@
   renderLevels()
 
   /* ---------------- filmler: karusel + oynatıcı ---------------- */
-  const FILM = 'assets/film/'
+  const FILM = ROOT + 'assets/film/'
   const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>'
   const reel = $('[data-reel]')
   const cards = $$('.reel-card', reel)
   const films = cards.map((c) => ({ id: c.dataset.filmId, title: c.dataset.title, sub: c.dataset.sub, dur: c.dataset.dur }))
   cards.forEach((c, i) => {
     const f = films[i]
-    c.innerHTML = `<button class="reel-hit" type="button" aria-label="${f.title} filmini izle, ${f.dur}">
+    c.innerHTML = `<button class="reel-hit" type="button" aria-label="${t(`${f.title} filmini izle, ${f.dur}`, `Watch ${f.title}, ${f.dur}`)}">
       <img src="${FILM}${f.id}-kapak.jpg" alt="" loading="lazy" decoding="async">
       <video muted playsinline loop preload="none" aria-hidden="true" data-src="${FILM}${f.id}-onizleme.mp4"></video>
       <span class="rc-shade"></span><span class="rc-dur">${f.dur}</span>
@@ -353,4 +378,19 @@
   sizeFloat(); onFrame()
 
   const yr = $('[data-year]'); if (yr) yr.textContent = String(new Date().getFullYear())
+
+  /* ---------------- dil: seçimi hatırla, gerekirse öneri balonu ---------------- */
+  const store = { get: (k) => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } }
+  $$('[data-lang-switch]').forEach((a) => a.addEventListener('click', () => store.set('hapsu-lang', a.hreflang)))
+  const here = EN ? 'en' : 'tr'
+  const wants = (navigator.languages || [navigator.language || '']).map((l) => String(l).slice(0, 2).toLowerCase())
+  // Türkçe sayfada: tarayıcı Türkçe istemiyor ama İngilizce istiyorsa. İngilizce sayfada: tarayıcının ilk dili Türkçe ise.
+  const suggest = EN ? wants[0] === 'tr' : !wants.includes('tr') && wants.includes('en')
+  const hint = $('[data-lang-hint]')
+  if (hint && suggest && !store.get('hapsu-lang') && !store.get('hapsu-lang-hint')) {
+    const close = () => { hint.classList.remove('on'); store.set('hapsu-lang-hint', here); setTimeout(() => { hint.hidden = true }, 500) }
+    $('[data-lang-hint-close]', hint).addEventListener('click', close)
+    $('a', hint).addEventListener('click', () => store.set('hapsu-lang', $('a', hint).hreflang))
+    setTimeout(() => { hint.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => hint.classList.add('on'))) }, 1600)
+  }
 })()

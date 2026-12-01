@@ -49,6 +49,18 @@ Karuselde ortadaki kart büyür, yanlar hafifçe döner. Cam ileri/geri düğmel
 
 Dışarıdan hiçbir kaynak yüklenmez: Google Fonts, CDN ya da izleme yok. Hareket, "hareketi azalt" tercihine uyar.
 
+## Diller (TR · EN)
+
+- Türkçe sayfa `index.html` (kök), İngilizce sayfa `en/index.html`. Gizlilik sayfalarıyla aynı düzen (`/privacy/` ↔ `/privacy/en/`).
+- İki sayfa aynı CSS/JS'i kullanır. JS dili `<html lang>`'tan okur; `en/` sayfasındaki `data-root="../"` görsel/film yollarına önek verir.
+- Telefon ekranlarının metinleri `js/ui-*.js` içinde `t('Türkçe', 'English')` çiftleri halinde. İngilizce terimler uygulamanın kendisinden: `lib/l10n/app_en.arb` ve `ios/MedicationWidget/en.lproj` (Care Circle, Critical Alarm, Live Warning, Dose Time…).
+- **Metin değişince iki HTML'i birlikte güncelle**; bölümler ve sıraları aynı kalmalı.
+- İngilizce sayfa ekran görüntüsünü `screens/en/` altından ister (ad listesi `screens/shots.js`). Liste boşken telefonlar uygulamanın İngilizce arayüzünü kodla çizer; Türkçe görüntü İngilizce sayfada hiç görünmez.
+- Gezinmede TR/EN seçici, altbilgide dil bağlantıları. Tarayıcı dili sayfadan farklıysa alttan kapatılabilir bir öneri balonu çıkar; otomatik yönlendirme yok (arama motorları için güvenli). Seçim `localStorage`'da (`hapsu-lang`).
+- SEO: her sayfada `canonical` + `hreflang` (tr, en, x-default → en), `og:locale`, `MobileApplication` JSON-LD. Kökte `sitemap.xml` ve `robots.txt`.
+- Filmler Türkçe seslendirmeli; İngilizce sayfada bunu söyleyen kısa bir not var.
+- Mağaza rozetleri: `badge-appstore-en.svg` (Apple, US-UK siyah) ve `badge-googleplay-en.png` (Google, boşlukları kırpıldı); resmi kaynaklardan, 2026-12-01.
+
 ## Yayına alma
 
-`enesarat.github.io` deposuna taşınırken `privacy/`, `app-ads.txt` ve rozet dosyaları korunmalı. Gizlilik bağlantıları canlı adresi kullanır (`https://enesarat.github.io/privacy/` ve `/privacy/en/`), yerelde de çalışır. CSS/JS bağlantılarındaki `?v=N` eki önbelleği kırar; dosya değişince artır.
+`enesarat.github.io` deposuna taşınırken `privacy/`, `en/`, `app-ads.txt`, `sitemap.xml`, `robots.txt` ve rozet dosyaları korunmalı. Gizlilik bağlantıları canlı adresi kullanır (`https://enesarat.github.io/privacy/` ve `/privacy/en/`), yerelde de çalışır. CSS/JS bağlantılarındaki `?v=N` eki önbelleği kırar; dosya değişince artır.
