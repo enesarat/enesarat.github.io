@@ -1,0 +1,33 @@
+# hapşu
+
+> hapşu (also written "hapsu"; Turkish for "achoo!") is a free medication and vitamin reminder app for iPhone, iPad and Android, made by independent developer Enes Arat in Türkiye. No sign-up, no password, no subscription; the app is ad-supported. Available in Turkish and English.
+
+Key facts:
+
+- Price: free. No trial, no subscription. Ads are shown in the app. Barcode and label scanning have a daily free allowance that a rewarded ad can raise.
+- Accounts: none. The app never asks for an email, password or phone number.
+- Adding medicines: scan the box barcode (an 11,000+ barcode catalog stored on the device; works offline), read the label with the camera (on the device, or "Smart reading" via Google Gemini only with the user's consent), or type it in.
+- Plans: set up in three steps (details, dose, reminder); every day or chosen days; before or after meals.
+- Alert levels: Normal, Medium, High. On iPhone they are Mild Alert, Live Warning (a one-hour Live Activity on the Lock Screen and Dynamic Island, iOS 17.2+) and Critical Alarm. At the Medium and High levels, with Critical Alert permission, iPhone reminders get through silent mode and Focus. On Android, the High level shows a full-screen alarm while the phone is locked; Android reminders do not override silent mode.
+- Unmarked doses are reminded again after 15 and 30 minutes on both platforms.
+- Care Circle: a person shares chosen plans with a family member or caregiver through a QR code, with no accounts. With live tracking on, the caregiver is told if a dose isn't marked within 15 minutes (again at 30 and 60). The caregiver can view but not edit the plan. Works between iPhone and Android.
+- Health records: blood pressure and blood glucose logs, appointment and measurement reminders, and a PDF report to share with a doctor.
+- On-duty pharmacies in Türkiye on a map (in provinces that publish the duty list).
+- Privacy: plans, dose history and readings are stored on the phone. Except for Smart reading, medicine names are not sent to hapşu's servers. Non-health technical data may go to advertising and measurement services. No sync between devices; data moves with a backup file and can be deleted from the phone and the server at any time.
+- hapşu is a reminder and tracking tool. It does not give medical advice.
+
+## Pages
+
+- [hapşu (English)](https://enesarat.github.io/en/): product page with an FAQ
+- [hapşu (Türkçe)](https://enesarat.github.io/): Turkish product page with an FAQ
+- [Privacy policy](https://enesarat.github.io/privacy/en/): English
+- [Gizlilik politikası](https://enesarat.github.io/privacy/): Turkish, includes the KVKK notice
+
+## Download
+
+- [App Store](https://apps.apple.com/app/id6761936573): "Hapsu: Pill Reminder" / "Hapşu: İlaç Hatırlatıcı"
+- [Google Play](https://play.google.com/store/apps/details?id=com.arat.hapsu): package com.arat.hapsu
+
+## Contact
+
+- Email: artcodens@gmail.com

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# Uygulamanın kısa tanımı (yapay zekâ aramaları için): https://enesarat.github.io/llms.txt
 Sitemap: https://enesarat.github.io/sitemap.xml

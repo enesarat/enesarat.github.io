@@ -61,6 +61,16 @@ Dışarıdan hiçbir kaynak yüklenmez: Google Fonts, CDN ya da izleme yok. Hare
 - Filmler Türkçe seslendirmeli; İngilizce sayfada bunu söyleyen kısa bir not var.
 - Mağaza rozetleri: `badge-appstore-en.svg` (Apple, US-UK siyah) ve `badge-googleplay-en.png` (Google, boşlukları kırpıldı); resmi kaynaklardan, 2026-12-01.
 
+## Arama ve yapay zekâ görünürlüğü (SEO / GEO)
+
+- `<title>` ve açıklama aranan kelimeyle başlar ("Ücretsiz İlaç Hatırlatıcı", "Free Pill & Medication Reminder"); slogan `og:title`'da. Hero'nun üstünde aynı kelimeyi taşıyan küçük cam çip (`.hero-eyebrow`).
+- Her iki sayfada 8 soruluk SSS bölümü (`#sss`, `#faq`). Aynı soru–cevaplar JSON-LD'de `FAQPage` olarak; görünür metinle birebir aynı tutulmalı.
+- JSON-LD `@graph`: `WebSite`, `Person` (Enes Arat), `MobileApplication` (alternatif adlar: Hapşu: İlaç Hatırlatıcı, Hapsu: Pill Reminder, hapsu), `WebPage`+`FAQPage`.
+- Paylaşım kartları `share-tr.jpg`, `share-en.jpg` (1200×630). Yeniden üretmek için: `python3 ~/Documents/Projeler/Ajans/scripts/paylasim-karti.py` (bu klasörde çalıştır).
+- Twitter/X kartı, iOS Safari akıllı App Store bandı (`apple-itunes-app`).
+- `llms.txt`: uygulamanın yapay zekâ aramaları için kısa, kaynaklı tanımı. Ürün gerçeği değişince bunu da güncelle.
+- `sitemap.xml`'de `lastmod` ve paylaşım görselleri. Search Console / Bing kurulumu: `Ajans/kontrol-listeleri/arama-motoru-kurulumu.md`.
+
 ## Yayına alma
 
-`enesarat.github.io` deposuna taşınırken `privacy/`, `en/`, `app-ads.txt`, `sitemap.xml`, `robots.txt` ve rozet dosyaları korunmalı. Gizlilik bağlantıları canlı adresi kullanır (`https://enesarat.github.io/privacy/` ve `/privacy/en/`), yerelde de çalışır. CSS/JS bağlantılarındaki `?v=N` eki önbelleği kırar; dosya değişince artır.
+`enesarat.github.io` deposuna taşınırken `privacy/`, `en/`, `app-ads.txt`, `sitemap.xml`, `robots.txt`, `llms.txt`, `share-*.jpg` ve rozet dosyaları korunmalı. Gizlilik bağlantıları canlı adresi kullanır (`https://enesarat.github.io/privacy/` ve `/privacy/en/`), yerelde de çalışır. CSS/JS bağlantılarındaki `?v=N` eki önbelleği kırar; dosya değişince artır.
